@@ -88,7 +88,7 @@ export default function Hero() {
                       <FaGithub size={40} />
                     </a>
                     <a
-                      href="https://leetcode.com/u/SiddhiM_04/"
+                      href="https://leetcode.com/u/Sidm_04/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-orange-500 hover:text-orange-400 transition-colors duration-300 hover:scale-110 transform"
