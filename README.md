@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Siddhi Mohol
 
-## Getting Started
+Personal portfolio website, split into a **React (webpack)** frontend and a
+**Node.js + Express** backend.
 
-First, run the development server:
+> Migrated from a single Next.js app to a decoupled frontend/backend structure.
+> The UI, styling (Tailwind CSS v4) and content are unchanged.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Structure
+
+```
+portfolio/
+├── frontend/              # React single-page app (JSX), bundled with webpack
+│   ├── public/            # static assets (images, resume PDF, video)
+│   ├── src/
+│   │   ├── components/    # Navbar, Hero, About, Skills, Projects, Contact, LightRays, ScrollStack
+│   │   ├── App.jsx        # page composition
+│   │   ├── main.jsx       # React entry point
+│   │   └── index.css      # Tailwind v4 + theme tokens
+│   ├── index.html         # HTML template (webpack injects the bundle)
+│   ├── webpack.config.js
+│   ├── postcss.config.js  # Tailwind v4 via @tailwindcss/postcss
+│   └── .babelrc           # @babel/preset-env + preset-react
+│
+└── backend/               # Node.js + Express API (ES modules)
+    └── src/
+        ├── config/        # mailer.js — Nodemailer (Gmail SMTP) transporter
+        ├── controllers/   # contact.controller.js — request handling + validation
+        ├── routes/        # contact.routes.js — route definitions
+        ├── app.js         # Express app (CORS, JSON, routes)
+        └── index.js       # server bootstrap
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quick start — run both together
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+From the repo root, install everything once, then start the frontend and
+backend with a single command:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run install:all   # installs root + frontend + backend deps
+npm run dev           # runs BOTH: frontend (5173) + backend (5000)
+```
 
-## Learn More
+`npm run dev` uses [`concurrently`](https://www.npmjs.com/package/concurrently)
+to start both dev servers in one terminal (labelled `frontend`/`backend`).
+Press `Ctrl+C` once to stop both.
 
-To learn more about Next.js, take a look at the following resources:
+Other root scripts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build    # production build of the frontend -> frontend/dist/
+npm run start    # start the backend in production mode
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Frontend (run on its own)
 
-## Deploy on Vercel
+```bash
+cd frontend
+npm install
+npm run dev        # webpack-dev-server at http://localhost:5173
+npm run build      # production build -> dist/ (static files)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Tech: React 19, webpack 5 (+ babel), Tailwind CSS v4 (via PostCSS), ogl
+(WebGL light rays), lenis (smooth scroll), react-icons.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Why webpack and not Vite?** Vite depends on esbuild's native `.exe`, which
+> was being blocked on the dev machine (`spawnSync … UNKNOWN`). Webpack is a
+> pure-JavaScript toolchain with no native binary to spawn, so it installs and
+> runs anywhere. The app code, styling and UI are identical either way.
+
+## Backend
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # then fill in your Gmail credentials
+npm run dev            # http://localhost:5000 (auto-reload)
+npm start              # production
+```
+
+### API
+
+| Method | Endpoint       | Body                          | Description                       |
+| ------ | -------------- | ----------------------------- | --------------------------------- |
+| GET    | `/`            | —                             | Health check                      |
+| POST   | `/api/contact` | `{ name, email, message }`    | Sends a contact email via Gmail   |
+
+### Environment variables (`backend/.env`)
+
+| Variable         | Description                                               |
+| ---------------- | -------------------------------------------------------- |
+| `PORT`           | Server port (default `5000`)                             |
+| `CORS_ORIGIN`    | Allowed frontend origin(s), comma-separated              |
+| `EMAIL_USER`     | Gmail address used to send                               |
+| `EMAIL_PASSWORD` | Gmail **App Password** (not your account password)       |
+| `EMAIL_RECIPIENT`| Where submissions are delivered (defaults to `EMAIL_USER`) |
+
+> The contact form UI is currently informational only; the `POST /api/contact`
+> endpoint is ready to be wired up to a form whenever you add one.
