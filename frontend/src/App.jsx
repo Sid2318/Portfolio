@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import Lenis from "lenis";
+import { LenisContext } from "./lenisContext";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -6,17 +9,64 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 
 export default function App() {
+  const [lenis, setLenis] = useState(null);
+
+  // Global smooth scrolling for the whole page (single source of truth).
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    setLenis(lenis);
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Make in-page anchor links (navbar) scroll smoothly via Lenis.
+    const handleAnchorClick = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href) return;
+      if (href === "#") {
+        e.preventDefault();
+        lenis.scrollTo(0);
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -80 });
+      }
+    };
+    document.addEventListener("click", handleAnchorClick);
+
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      setLenis(null);
+    };
+  }, []);
+
   return (
-    <div className="bg-black min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <div className="w-full bg-black py-6 text-center text-gray-400 text-sm">
-        &copy; {new Date().getFullYear()} Siddhi Mohol. All rights reserved.
+    <LenisContext.Provider value={lenis}>
+      <div className="bg-black min-h-screen">
+        <Navbar />
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+        <div className="w-full bg-black py-6 text-center text-gray-400 text-sm">
+          &copy; {new Date().getFullYear()} Siddhi Mohol. All rights reserved.
+        </div>
       </div>
-    </div>
+    </LenisContext.Provider>
   );
 }

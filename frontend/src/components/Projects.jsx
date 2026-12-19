@@ -344,12 +344,11 @@ export default function Projects() {
       {/* ScrollStack Container */}
       <div className="relative z-10 max-w-8xl mx-auto px-4 mb-16">
         <ScrollStack
-          useWindowScroll={false}
-          className="h-[60vh]"
+          useWindowScroll={true}
           itemDistance={90}
           itemStackDistance={26}
-          stackPosition="15%"
-          scaleEndPosition="5%"
+          stackPosition="20%"
+          scaleEndPosition="10%"
           baseScale={0.9}
           itemScale={0.01}
         >

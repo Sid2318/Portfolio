@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useCallback } from "react";
+import { useLayoutEffect, useRef, useCallback, useContext } from "react";
 import Lenis from "lenis";
+import { LenisContext } from "../lenisContext";
 
 export const ScrollStackItem = ({ children, itemClassName = "" }) => (
   <div
@@ -28,6 +29,7 @@ const ScrollStack = ({
   useWindowScroll = false,
   onStackComplete,
 }) => {
+  const globalLenis = useContext(LenisContext);
   const scrollerRef = useRef(null);
   const stackCompletedRef = useRef(false);
   const animationFrameRef = useRef(null);
@@ -100,7 +102,14 @@ const ScrollStack = ({
     cardsRef.current.forEach((card, i) => {
       if (!card) return;
 
-      const cardTop = getElementOffset(card);
+      // In window mode getBoundingClientRect() includes the card's own
+      // transform, which feeds back into the next frame and causes shiver.
+      // Subtract the translateY we last applied to get the stable base top.
+      // (origin is top-center and rotation is 0, so scale doesn't move the top.)
+      const appliedY = lastTransformsRef.current.get(i)?.translateY || 0;
+      const cardTop = useWindowScroll
+        ? card.getBoundingClientRect().top + window.scrollY - appliedY
+        : getElementOffset(card);
       const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
       const triggerEnd = cardTop - scaleEndPositionPx;
       const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
@@ -119,7 +128,12 @@ const ScrollStack = ({
       if (blurAmount) {
         let topCardIndex = 0;
         for (let j = 0; j < cardsRef.current.length; j++) {
-          const jCardTop = getElementOffset(cardsRef.current[j]);
+          const jAppliedY = lastTransformsRef.current.get(j)?.translateY || 0;
+          const jCardTop = useWindowScroll
+            ? cardsRef.current[j].getBoundingClientRect().top +
+              window.scrollY -
+              jAppliedY
+            : getElementOffset(cardsRef.current[j]);
           const jTriggerStart =
             jCardTop - stackPositionPx - itemStackDistance * j;
           if (scrollTop >= jTriggerStart) {
@@ -164,11 +178,10 @@ const ScrollStack = ({
         const filter =
           newTransform.blur > 0 ? `blur(${newTransform.blur}px)` : "";
 
-        // Use requestAnimationFrame to ensure smooth updates
-        requestAnimationFrame(() => {
-          card.style.transform = transform;
-          card.style.filter = filter;
-        });
+        // Apply synchronously in the same frame Lenis updates scroll —
+        // deferring to another rAF causes the cards to lag and "shiver".
+        card.style.transform = transform;
+        card.style.filter = filter;
 
         lastTransformsRef.current.set(i, newTransform);
       }
@@ -293,7 +306,22 @@ const ScrollStack = ({
       card.style.webkitPerspective = "1000px";
     });
 
-    setupLenis();
+    // In window-scroll mode the single global Lenis (set up in App) already
+    // smooths the page. Subscribe to ITS scroll event so transforms update in
+    // the exact same frame the page moves (prevents jitter/"shivering"). Fall
+    // back to the native scroll event only if the global Lenis isn't ready.
+    // In nested mode we own a dedicated Lenis.
+    let usedGlobalLenis = false;
+    if (useWindowScroll) {
+      if (globalLenis) {
+        globalLenis.on("scroll", updateCardTransforms);
+        usedGlobalLenis = true;
+      } else {
+        window.addEventListener("scroll", handleScroll, { passive: true });
+      }
+    } else {
+      setupLenis();
+    }
 
     updateCardTransforms();
 
@@ -301,7 +329,13 @@ const ScrollStack = ({
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
-      if (lenisRef.current) {
+      if (useWindowScroll) {
+        if (usedGlobalLenis && globalLenis) {
+          globalLenis.off("scroll", updateCardTransforms);
+        } else {
+          window.removeEventListener("scroll", handleScroll);
+        }
+      } else if (lenisRef.current) {
         lenisRef.current.destroy();
       }
       stackCompletedRef.current = false;
@@ -321,18 +355,23 @@ const ScrollStack = ({
     blurAmount,
     useWindowScroll,
     onStackComplete,
+    globalLenis,
     setupLenis,
+    handleScroll,
     updateCardTransforms,
   ]);
 
   return (
     <div
-      className={`relative w-full h-[50vh] overflow-y-auto overflow-x-visible ${className}`.trim()}
+      className={`relative w-full ${
+        useWindowScroll
+          ? "overflow-visible"
+          : "h-[50vh] overflow-y-auto overflow-x-visible"
+      } ${className}`.trim()}
       ref={scrollerRef}
       style={{
         overscrollBehavior: "contain",
         WebkitOverflowScrolling: "touch",
-        scrollBehavior: "smooth",
         WebkitTransform: "translateZ(0)",
         transform: "translateZ(0)",
         willChange: "scroll-position",
