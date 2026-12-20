@@ -15,15 +15,22 @@ export default function App() {
   const { role, setRole } = useRole();
   const [lenis, setLenis] = useState(null);
 
-  // Global smooth scrolling — only while viewing a portfolio (not the landing).
+  // Global smooth scrolling — guarded so a Lenis failure never blanks the page.
   useEffect(() => {
     if (!role) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    let lenis;
+    try {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error("Lenis init failed; falling back to native scroll.", err);
+      return;
+    }
     setLenis(lenis);
 
     let rafId;

@@ -3,6 +3,7 @@ import { FaLinkedin, FaGithub, FaEnvelope, FaEye } from "react-icons/fa";
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import LightRays from "./LightRays";
 import Resume from "./Resume";
+import ErrorBoundary from "./ErrorBoundary";
 import { useRoleContext } from "../roleContext";
 
 export default function Hero() {
@@ -13,20 +14,22 @@ export default function Hero() {
   const closeResume = () => setIsResumeOpen(false);
   return (
     <section className="relative w-full min-h-screen bg-black text-white overflow-hidden">
-      {/* Light Rays Background */}
+      {/* Light Rays Background — isolated so a WebGL failure can't blank the page */}
       <div className="absolute inset-0">
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#FFFFFF"
-          raysSpeed={0}
-          lightSpread={1.2}
-          rayLength={2.3}
-          followMouse={true}
-          mouseInfluence={0.3}
-          noiseAmount={0.0}
-          distortion={0.0}
-          className="custom-rays"
-        />
+        <ErrorBoundary fallback={null}>
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#FFFFFF"
+            raysSpeed={0}
+            lightSpread={1.2}
+            rayLength={2.3}
+            followMouse={true}
+            mouseInfluence={0.3}
+            noiseAmount={0.0}
+            distortion={0.0}
+            className="custom-rays"
+          />
+        </ErrorBoundary>
       </div>
 
       {/* Content */}
