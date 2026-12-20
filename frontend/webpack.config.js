@@ -1,6 +1,7 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
 
 module.exports = (env, argv) => {
   const isProduction = argv.mode === "production";
@@ -38,6 +39,19 @@ module.exports = (env, argv) => {
         patterns: [{ from: "public", to: "." }],
       }),
     ],
+    optimization: {
+      // ogl (WebGL) relies on class/function names at runtime. Terser's default
+      // name mangling silently breaks it in production, so the app mounts nothing
+      // (blank page). Preserving names keeps the minified build working.
+      minimizer: [
+        new TerserPlugin({
+          terserOptions: {
+            keep_classnames: true,
+            keep_fnames: true,
+          },
+        }),
+      ],
+    },
     devServer: {
       port: 5173,
       open: false,
