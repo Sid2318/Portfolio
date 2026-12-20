@@ -1,210 +1,10 @@
 import ScrollStack, { ScrollStackItem } from "./ScrollStack";
-
-const projectsData = [
-  {
-    title: "DataPilot-AutoML-Assistant",
-    year: "2025",
-    link: "https://github.com/Sid2318/DataPilot-AutoML-Assistant",
-    image: "/images/Data-Pilot.png",
-    description: [
-      "Built AutoML, a web app with Streamlit, automating the ML pipeline — data cleaning, EDA, preprocessing, hyperparameter tuning (Optuna), ensemble modeling, and deployment-ready outputs.",
-      "Integrated scikit-learn, XGBoost, LightGBM, SMOTE, and Google Gemini AI to automate classification/regression, visualize performance, and provide AI-powered insights in an interactive interface.",
-    ],
-    technologies: [
-      "Streamlit",
-      "scikit-learn",
-      "XGBoost",
-      "LightGBM",
-      "SMOTE",
-      "Google Gemini AI",
-      "Optuna",
-    ],
-  },
-  {
-    title: "Gram Nirman Mitra",
-    year: "2024",
-    link: "https://github.com/Sid2318/Gram-Nirman-Mitra",
-    badge: "SIH Finalist",
-    image: "/images/GramMitra.png",
-    description: [
-      "Developed an immersive, multiplayer, multilingual Unity-based game for rural planning, integrating Mapbox for real-world GIS data and Photon Engine for real-time interactions. Designed intuitive gameplay with features like markets, panchayats, and infrastructure planning to foster sustainability awareness, financial literacy, and strategic decision-making.",
-    ],
-    technologies: [
-      "Unity",
-      "C#",
-      "Mapbox SDK",
-      "Photon Engine",
-      "GIS",
-      "Multiplayer Networking",
-    ],
-  },
-  {
-    title: "CrispCast",
-    year: "2025",
-    link: "https://github.com/Sid2318/CrispCast",
-    image: "/images/CrispCast.png",
-    description: [
-      "Developed CrispCast, an intelligent news summarization agent that autonomously fetches, scrapes, and summarizes articles using HuggingFace NLP models.",
-      "Designed a retrieval + summarization pipeline with a Python backend (FastAPI) and React frontend, enabling date-based news discovery.",
-      "Delivered a modern, responsive UI that empowers users with concise, AI-driven news insights.",
-    ],
-    technologies: ["FastAPI", "React", "HuggingFace", "NLP", "Python"],
-  },
-  {
-    title: "DocuMate",
-    year: "2025",
-    link: "https://github.com/Sid2318/DocuMate",
-    image: "/images/docuMate.png",
-    description: [
-      "Developed DocuMate, an agentic RAG system that autonomously ingests PDFs & PPTX files, builds vector embeddings, and answers user queries contextually.",
-      "Engineered a FastAPI + React full-stack agent with ChromaDB-powered memory and model caching for faster, intelligent document retrieval.",
-    ],
-    technologies: [
-      "FastAPI",
-      "React",
-      "ChromaDB",
-      "RAG",
-      "Vector Embeddings",
-      "Python",
-    ],
-  },
-  {
-    title: "RealTime DDOS Attack Detection",
-    year: "2024",
-    link: "https://github.com/Sid2318/DDOS-Attack-Detection",
-    image: "images/ddos.png",
-    description: [
-      "Network details are fetched using Scapy and fed as input to the trained model for analysis.",
-      "Demonstrated on live web server under DoS attack.",
-      "Used hping3 on Kali Linux for flooding servers.",
-    ],
-    technologies: [
-      "Scapy",
-      "Python",
-      "Machine Learning",
-      "Kali Linux",
-      "Network Security",
-    ],
-  },
-  {
-    title: "NexStay",
-    year: "2025",
-    link: "https://github.com/Sid2318/NexStay",
-    image: "/images/Nexstay.png",
-    description: [
-      "Developed a full-stack MERN application enabling guests and hosts to manage property rentals, inspired by Airbnb.",
-      "Built an AI-powered chatbot using Groq's Llama-3.1-8B-Instant and LangGraph to provide booking assistance, recommendations, and query handling.",
-      "Implemented property listing management, booking system, PDF downloads, and multi-role authentication (guest, host, admin).",
-    ],
-    technologies: [
-      "MERN Stack",
-      "MongoDB",
-      "Express.js",
-      "React",
-      "Node.js",
-      "Groq",
-      "LangGraph",
-      "AI Chatbot",
-    ],
-  },
-  {
-    title: "DerMyON",
-    year: "2024",
-    link: "https://github.com/Sid2318/DerMyON",
-    image: "/images/skinCancer.png",
-    description: [
-      "Engineered a deep learning-based skin cancer detection system using a Hybrid CNN-Autoencoder Model, optimizing feature extraction and classification for enhanced accuracy.",
-      "Developed a web-based platform using HTML, CSS, and Machine Learning, enabling users to upload skin lesion images for analysis while continuously improving model performance through medical feedback.",
-    ],
-    technologies: [
-      "CNN",
-      "Autoencoder",
-      "Deep Learning",
-      "HTML",
-      "CSS",
-      "Machine Learning",
-      "Medical AI",
-    ],
-  },
-];
-
-const miniProjects = [
-  {
-    title: "Edufy",
-    year: "2025",
-    link: "https://github.com/Sid2318/Edufy",
-    description:
-      "Edufy is an intelligent study companion that helps you upload documents and ask questions about them using RAG (Retrieval-Augmented Generation) technology.",
-    technologies: [
-      "FastAPI",
-      "Tailwind",
-      "LangChain",
-      "ChromaDB",
-      "HuggingFaceEmbeddings",
-    ],
-    icon: "🎨",
-    color: "purple",
-  },
-  {
-    title: "CodeSolve AI",
-    year: "2024",
-    link: "https://github.com/Sid2318/CodeSolve-AI",
-    description:
-      "CodeSolve AI is designed to enhance the way developers solve coding problems.",
-    technologies: ["Flask", "JavaScript", "HTML5", "CSS3", "Google Gemini API"],
-    icon: "⚡",
-    color: "green",
-  },
-  {
-    title: "ML Notebooks",
-    year: "2024",
-    link: "https://github.com/Sid2318/Machine-Learning",
-    description:
-      "Jupyter notebooks for data analysis, model training, and machine learning experiments.",
-    technologies: ["Python", "Jupyter", "Pandas"],
-    icon: "🤖",
-    color: "orange",
-  },
-  {
-    title: "QuizAPP",
-    year: "2024",
-    link: "https://github.com/Sid2318/QuizAPP--AppDev",
-    description:
-      "Simple quiz application with multiple-choice questions and user authentication.",
-    technologies: ["Java", "Android Studio"],
-    icon: "📝",
-    color: "indigo",
-  },
-  {
-    title: "DeepLearning",
-    year: "2024",
-    link: "https://github.com/Sid2318/DeepLearning",
-    description:
-      "Advanced deep learning model for image classification and object detection.",
-    technologies: ["Python", "TensorFlow", "Keras"],
-    icon: "🧮",
-    color: "pink",
-  },
-  {
-    title: "GlassME",
-    year: "2024",
-    link: "https://github.com/Sid2318/Mini-Projects/tree/main/GlassME",
-    description: "Apply glasses filters like snapchat",
-    technologies: ["React", "CSS", "FastApi"],
-    icon: "🎨",
-    color: "teal",
-  },
-  {
-    title: "Emotions Detection",
-    year: "2024",
-    link: "https://github.com/Sid2318/Mini-Projects/tree/main/Emotion%20Detection",
-    description:
-      "Detect and analyze emotions in text using natural language processing.",
-    technologies: ["JavaScript", "TensorFlow", "CSS", "CNN"],
-    icon: "🔐",
-    color: "red",
-  },
-];
+import { useRoleContext } from "../roleContext";
+import {
+  featuredProjects,
+  miniProjects,
+  projectsForRole,
+} from "../content/projects";
 
 // Mini Project Card Component
 const MiniProjectCard = ({ project }) => {
@@ -224,7 +24,7 @@ const MiniProjectCard = ({ project }) => {
       href={project.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex-shrink-0 w-80 bg-gradient-to-br from-gray-800/20 to-gray-900/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-6 hover:bg-gradient-to-br hover:from-gray-700/30 hover:to-gray-800/30 hover:border-gray-500/40 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gray-900/20 cursor-pointer block"
+      className="group flex-shrink-0 w-80 bg-gradient-to-br from-gray-800/20 to-gray-900/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-6 hover:bg-gradient-to-br hover:from-gray-700/30 hover:to-gray-800/30 hover:border-gray-500/40 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gray-900/20 cursor-pointer block relative"
     >
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
@@ -289,6 +89,17 @@ const MiniProjectCard = ({ project }) => {
 };
 
 export default function Projects() {
+  const { role, roleConfig } = useRoleContext();
+
+  const featured = projectsForRole(featuredProjects, role).slice(
+    0,
+    roleConfig.maxFeatured
+  );
+  const minis = projectsForRole(miniProjects, role).slice(
+    0,
+    roleConfig.maxMini
+  );
+
   return (
     <div id="projects" className="w-full bg-black relative">
       {/* Background Elements */}
@@ -303,8 +114,9 @@ export default function Projects() {
         </h2>
         <div className="w-24 h-0.5 bg-gradient-to-r from-gray-400 to-white mx-auto rounded-full"></div>
         <p className="text-gray-300 text-lg sm:text-xl font-normal leading-relaxed mt-4 max-w-xl mx-auto">
-          Showcasing innovative solutions across AI, web development, and
-          machine learning
+          {role === "ai"
+            ? "GenAI, multi-agent systems, and agentic RAG applications built end to end"
+            : "Full-stack web applications and products built end to end"}
         </p>
       </div>
 
@@ -314,11 +126,9 @@ export default function Projects() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-              <h3 className="text-white text-xl font-bold">
-                Featured Projects
-              </h3>
+              <h3 className="text-white text-xl font-bold">Featured Projects</h3>
               <span className="bg-gray-700/50 text-gray-300 px-2 py-1 rounded-md text-xs font-medium">
-                {projectsData.length} Projects
+                {featured.length} Projects
               </span>
             </div>
             <div className="flex items-center gap-2 text-gray-300 text-sm">
@@ -352,19 +162,14 @@ export default function Projects() {
           baseScale={0.9}
           itemScale={0.01}
         >
-          {projectsData.map((project, index) => (
+          {featured.map((project, index) => (
             <ScrollStackItem
               key={index}
               itemClassName="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-xl shadow-2xl min-h-[350px] lg:min-h-[400px]"
             >
               <div className="h-full flex flex-col lg:flex-row gap-6 p-6">
-                {/* Project Number & Image */}
+                {/* Project Image */}
                 <div className="flex-shrink-0 w-full lg:w-2/5 relative">
-                  {/* Project Number */}
-                  {/* <div className="absolute -top-3 -left-3 z-10 bg-gradient-to-r from-blue-500 to-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-lg">
-                    {(index + 1).toString().padStart(2, "0")}
-                  </div> */}
-
                   {project.image && (
                     <div className="relative overflow-hidden rounded-xl border border-gray-600/30 bg-gray-900/20 h-64 lg:h-full">
                       <img
@@ -373,13 +178,6 @@ export default function Projects() {
                         className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-
-                      {/* Project Status Badge */}
-                      {/* <div className="absolute top-3 right-3">
-                        <span className="bg-green-500/20 border border-green-500/40 text-green-400 px-2 py-1 rounded-md text-xs font-medium backdrop-blur-sm">
-                          Completed
-                        </span>
-                      </div> */}
                     </div>
                   )}
                 </div>
@@ -467,31 +265,24 @@ export default function Projects() {
 
         {/* Horizontal Scrolling Animation */}
         <div className="relative overflow-hidden">
-          {/* Gradient overlays for smooth edges */}
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent z-10"></div>
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent z-10"></div>
 
           <div className="flex animate-scroll gap-6 w-max">
-            {/* First set of cards */}
-            {miniProjects.map((project, index) => (
+            {minis.map((project, index) => (
               <MiniProjectCard key={index} project={project} />
             ))}
             {/* Duplicate for seamless loop */}
-            {miniProjects.map((project, index) => (
+            {minis.map((project, index) => (
               <MiniProjectCard key={`dup-${index}`} project={project} />
             ))}
           </div>
         </div>
 
-        {/* Pause on hover */}
         <style>{`
           @keyframes scroll {
-            0% {
-              transform: translateX(0);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
           }
           .animate-scroll {
             display: flex;

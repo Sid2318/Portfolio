@@ -2,9 +2,12 @@ import { useState } from "react";
 import { FaLinkedin, FaGithub, FaEnvelope, FaEye } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import LightRays from "./LightRays";
+import Resume from "./Resume";
+import { useRoleContext } from "../roleContext";
 
 export default function Hero() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const { role, roleConfig } = useRoleContext();
 
   const openResume = () => setIsResumeOpen(true);
   const closeResume = () => setIsResumeOpen(false);
@@ -31,7 +34,7 @@ export default function Hero() {
         {/* Top Labels */}
         <div className="flex flex-row justify-between items-center mb-0">
           <div className="text-lg sm:text-xl font-light tracking-wider">
-            SOFTWARE
+            {roleConfig.heroKicker}
           </div>
           <div className="text-lg sm:text-xl font-light tracking-wider">
             SCROLL TO EXPLORE
@@ -44,7 +47,7 @@ export default function Hero() {
           <div className="flex-1 w-full lg:w-auto">
             {/* Large DEVELOPER Text */}
             <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[15rem] font-black leading-none tracking-tight font-mono mb-4">
-              <b> DEVELOPER</b>
+              <b> {roleConfig.heroWord}</b>
             </h1>
 
             {/* Location */}
@@ -56,13 +59,8 @@ export default function Hero() {
               {/* Description */}
               <div className=" lg:max-w-5xl">
                 <p className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-light leading-relaxed text-white px-5">
-                  <span className="text-gray-500">
-                    Turning ideas into elegant digital products, websites, and
-                    apps
-                  </span>{" "}
-                  by blending design, code, and problem-solving to empower
-                  businesses, enhance user experiences, and deliver meaningful
-                  impact.
+                  <span className="text-gray-500">{roleConfig.heroLead}</span>{" "}
+                  {roleConfig.heroRest}
                 </p>
 
                 {/* Social Media Links and CV Download */}
@@ -136,27 +134,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Resume Modal */}
-      {isResumeOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-4xl w-full h-[90vh] relative">
-            {/* Close Button */}
-            <button
-              onClick={closeResume}
-              className="absolute top-4 right-4 z-10 bg-red-500 hover:bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg transition-colors"
-            >
-              ×
-            </button>
-
-            {/* PDF Viewer */}
-            <iframe
-              src="/images/Siddhi_Mohol_VIT_IT.pdf"
-              className="w-full h-full rounded-lg"
-              title="Siddhi Mohol Resume"
-            />
-          </div>
-        </div>
-      )}
+      {/* Role-specific Resume */}
+      {isResumeOpen && <Resume role={role} onClose={closeResume} />}
     </section>
   );
 }

@@ -1,4 +1,10 @@
+import { useRoleContext } from "../roleContext";
+
 const About = () => {
+  const { role, roleConfig } = useRoleContext();
+  // Lead with the most relevant internship for the active role.
+  const techMahindraOrder = role === "web" ? 1 : 2;
+  const unifiedMentorsOrder = role === "web" ? 2 : 1;
   return (
     <div
       id="about"
@@ -19,12 +25,8 @@ const About = () => {
 
         {/* Bio Section */}
         <div className="mb-8">
-          <p className="text-gray-200 text-lg leading-relaxed text-center">
-            Third-year student at{" "}
-            <span className="text-white font-medium">VIT, Pune</span> pursuing
-            B.Tech. in IT. Passionate about programming with a focus on web
-            development and AI. Eager to apply academic knowledge and contribute
-            to projects with a fresh perspective.
+          <p className="text-gray-200 text-lg leading-relaxed text-center max-w-4xl mx-auto">
+            {roleConfig.aboutSummary}
           </p>
         </div>
 
@@ -56,7 +58,7 @@ const About = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden">
+                <div style={{ order: techMahindraOrder }} className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex justify-between items-start mb-3">
@@ -77,7 +79,7 @@ const About = () => {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-purple-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-purple-500/10 relative overflow-hidden">
+                <div style={{ order: unifiedMentorsOrder }} className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-purple-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-purple-500/10 relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex justify-between items-start mb-3">

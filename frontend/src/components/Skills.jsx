@@ -1,79 +1,15 @@
+import { useRoleContext } from "../roleContext";
+
+const SKILL_STYLE = {
+  color: "from-gray-200 to-white",
+  bgColor: "bg-gray-600/20",
+  borderColor: "border-gray-400/40",
+  hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
+};
+
 const Skills = () => {
-  const skillsData = [
-    {
-      category: "Languages",
-      skills: [
-        "C++",
-        "Python",
-        "HTML5",
-        "CSS",
-        "JavaScript",
-        "TypeScript",
-        "Java",
-        "C",
-        "C#",
-      ],
-      color: "from-gray-200 to-white",
-      bgColor: "bg-gray-600/20",
-      borderColor: "border-gray-400/40",
-      hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
-    },
-    {
-      category: "Frameworks",
-      skills: [
-        "Flask",
-        "Node.js",
-        "React",
-        "Express.js",
-        "FastAPI",
-        "Next.js",
-        "Scikit-learn",
-        "TensorFlow",
-        "Keras",
-        "XGBoost",
-        "Transformers",
-        "Unity",
-      ],
-      color: "from-gray-200 to-white",
-      bgColor: "bg-gray-600/20",
-      borderColor: "border-gray-400/40",
-      hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
-    },
-    {
-      category: "Tools / Technologies",
-      skills: [
-        "Git",
-        "Machine Learning",
-        "Data Science",
-        "GenAI",
-        "LangChain",
-        "LangGraph",
-        "LangSmith",
-        "Docker",
-        "REST API",
-      ],
-      color: "from-gray-200 to-white",
-      bgColor: "bg-gray-600/20",
-      borderColor: "border-gray-400/40",
-      hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
-    },
-    {
-      category: "Libraries",
-      skills: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "OpenCV"],
-      color: "from-gray-200 to-white",
-      bgColor: "bg-gray-600/20",
-      borderColor: "border-gray-400/40",
-      hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
-    },
-    {
-      category: "Databases",
-      skills: ["MongoDB", "MySQL"],
-      color: "from-gray-200 to-white",
-      bgColor: "bg-gray-600/20",
-      borderColor: "border-gray-400/40",
-      hoverColor: "hover:border-gray-200 hover:bg-gray-500/30",
-    },
-  ];
+  const { roleConfig } = useRoleContext();
+  const skillsData = roleConfig.skills.map((g) => ({ ...SKILL_STYLE, ...g }));
 
   return (
     <div
@@ -89,12 +25,11 @@ const Skills = () => {
         {/* Section Title */}
         <div className="text-center mb-10 sm:mb-12 mt-1.5">
           <h2 className="text-white text-4xl sm:text-5xl lg:text-6xl font-black mb-4 bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
-            SOFTWARE DEVELOPMENT
+            {roleConfig.skillsHeading}
           </h2>
           <div className="w-24 h-0.5 bg-gradient-to-r from-gray-400 to-white mx-auto rounded-full"></div>
           <p className="text-gray-300 text-lg sm:text-xl font-normal leading-relaxed mt-4 max-w-xl mx-auto">
-            Comprehensive expertise across modern development technologies and
-            frameworks
+            {roleConfig.skillsBlurb}
           </p>
         </div>
 

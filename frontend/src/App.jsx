@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { LenisContext } from "./lenisContext";
+import { RoleContext } from "./roleContext";
+import { useRole } from "./useRole";
+import { roles } from "./content/roles";
+import RoleLanding from "./components/RoleLanding";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,10 +13,13 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 
 export default function App() {
+  const { role, setRole } = useRole();
   const [lenis, setLenis] = useState(null);
 
-  // Global smooth scrolling for the whole page (single source of truth).
+  // Global smooth scrolling — only while viewing a portfolio (not the landing).
   useEffect(() => {
+    if (!role) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -27,7 +34,6 @@ export default function App() {
     };
     rafId = requestAnimationFrame(raf);
 
-    // Make in-page anchor links (navbar) scroll smoothly via Lenis.
     const handleAnchorClick = (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -52,21 +58,30 @@ export default function App() {
       lenis.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [role]);
+
+  // No role chosen yet → show the chooser.
+  if (!role) {
+    return <RoleLanding onChoose={setRole} />;
+  }
+
+  const roleConfig = roles[role];
 
   return (
-    <LenisContext.Provider value={lenis}>
-      <div className="bg-black min-h-screen">
-        <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-        <div className="w-full bg-black py-6 text-center text-gray-400 text-sm">
-          &copy; {new Date().getFullYear()} Siddhi Mohol. All rights reserved.
+    <RoleContext.Provider value={{ role, roleConfig, setRole }}>
+      <LenisContext.Provider value={lenis}>
+        <div className="bg-black min-h-screen">
+          <Navbar />
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Contact />
+          <div className="w-full bg-black py-6 text-center text-gray-400 text-sm">
+            &copy; {new Date().getFullYear()} Siddhi Mohol. All rights reserved.
+          </div>
         </div>
-      </div>
-    </LenisContext.Provider>
+      </LenisContext.Provider>
+    </RoleContext.Provider>
   );
 }
