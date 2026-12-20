@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="ed-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <radialGradient id="ed-glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ed-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#ed-bg)"/>
+  <rect width="1200" height="750" fill="url(#ed-glow)"/>
+
+  <!-- document -->
+  <g transform="translate(200,200)">
+    <rect x="0" y="0" width="220" height="300" rx="14" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+    <rect x="28" y="40" width="164" height="14" rx="7" fill="#c4b5fd"/>
+    <rect x="28" y="72" width="130" height="10" rx="5" fill="#8b5cf6"/>
+    <rect x="28" y="96" width="150" height="10" rx="5" fill="#8b5cf6"/>
+    <rect x="28" y="120" width="120" height="10" rx="5" fill="#8b5cf6"/>
+    <text x="110" y="220" text-anchor="middle" font-size="60">📄</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M450 350 H560 M532 328 L560 350 L532 372" stroke="#a855f7" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- study outputs -->
+  <g transform="translate(600,210)">
+    <rect x="0" y="0" width="300" height="86" rx="12" fill="url(#ed-card)"/>
+    <text x="20" y="38" fill="#fff" font-size="22" font-weight="700">Q&amp;A</text>
+    <text x="20" y="66" fill="#f3e8ff" font-size="16">Contextual answers</text>
+
+    <rect x="0" y="104" width="300" height="86" rx="12" fill="#5b21b6"/>
+    <text x="20" y="142" fill="#fff" font-size="22" font-weight="700">Flashcards</text>
+    <text x="20" y="170" fill="#ddd6fe" font-size="16">Auto-generated</text>
+
+    <rect x="0" y="208" width="300" height="86" rx="12" fill="#5b21b6"/>
+    <text x="20" y="246" fill="#fff" font-size="22" font-weight="700">Quizzes</text>
+    <text x="20" y="274" fill="#ddd6fe" font-size="16">Question generation</text>
+  </g>
+
+  <text x="80" y="580" fill="#ffffff" font-size="58" font-weight="800">Edufy</text>
+  <text x="80" y="624" fill="#c4b5fd" font-size="26" font-weight="500">AI-Powered Learning Platform (RAG)</text>
+  <g font-size="19" fill="#e9d5ff">
+    <rect x="80" y="660" width="120" height="40" rx="20" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="140" y="686" text-anchor="middle">FastAPI</text>
+    <rect x="216" y="660" width="140" height="40" rx="20" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="286" y="686" text-anchor="middle">LangChain</text>
+    <rect x="372" y="660" width="140" height="40" rx="20" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="442" y="686" text-anchor="middle">ChromaDB</text>
+  </g>
+</svg>

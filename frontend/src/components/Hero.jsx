@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaLinkedin, FaGithub, FaEnvelope, FaEye } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
+import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import LightRays from "./LightRays";
 import Resume from "./Resume";
 import { useRoleContext } from "../roleContext";
@@ -46,7 +46,9 @@ export default function Hero() {
           {/* Left Side - Main Text */}
           <div className="flex-1 w-full lg:w-auto">
             {/* Large DEVELOPER Text */}
-            <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[15rem] font-black leading-none tracking-tight font-mono mb-4">
+            <h1
+              className={`${roleConfig.heroWordClass} font-black leading-none tracking-tight font-mono mb-4`}
+            >
               <b> {roleConfig.heroWord}</b>
             </h1>
 
@@ -84,7 +86,7 @@ export default function Hero() {
                       <FaGithub size={40} />
                     </a>
                     <a
-                      href="https://leetcode.com/u/Sidm_04/"
+                      href="https://leetcode.com/u/kidm_04/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-orange-500 hover:text-orange-400 transition-colors duration-300 hover:scale-110 transform"
@@ -92,13 +94,21 @@ export default function Hero() {
                       <SiLeetcode size={40} />
                     </a>
                     <a
-                      href="mailto:siddhimohol23@gmail.com"
+                      href="https://codeforces.com/profile/Sid1823"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-400 hover:text-sky-300 transition-colors duration-300 hover:scale-110 transform"
+                    >
+                      <SiCodeforces size={38} />
+                    </a>
+                    <a
+                      href="mailto:moholsiddhi18@gmail.com"
                       className="text-red-500 hover:text-red-400 transition-colors duration-300 hover:scale-110 transform group relative"
-                      title="siddhimohol23@gmail.com"
+                      title="moholsiddhi18@gmail.com"
                     >
                       <FaEnvelope size={40} />
                       <span className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-sm py-1 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                        siddhimohol23@gmail.com
+                        moholsiddhi18@gmail.com
                       </span>
                     </a>
                   </div>

@@ -1,10 +1,10 @@
 import { useRoleContext } from "../roleContext";
+import { profile } from "../content/profile";
 
 const About = () => {
-  const { role, roleConfig } = useRoleContext();
-  // Lead with the most relevant internship for the active role.
-  const techMahindraOrder = role === "web" ? 1 : 2;
-  const unifiedMentorsOrder = role === "web" ? 2 : 1;
+  const { roleConfig } = useRoleContext();
+  // Fixed year-wise order (most recent first): Roche → AlgoAnalytics → Tech Mahindra.
+  const experience = profile.experience;
   return (
     <div
       id="about"
@@ -39,7 +39,7 @@ const About = () => {
               <div className="absolute -inset-0.5 bg-gradient-to-tr from-gray-500/20 to-gray-300/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
               <div className="relative overflow-hidden rounded-xl">
                 <img
-                  src="/images/profile.png"
+                  src="/images/profile.jpg"
                   alt="Siddhi Mohol"
                   className="w-full h-auto object-cover rounded-xl shadow-xl transform group-hover:scale-105 transition-transform duration-700"
                 />
@@ -58,47 +58,28 @@ const About = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div style={{ order: techMahindraOrder }} className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative z-10">
-                    <div className="flex justify-between items-start mb-3">
-                      <h4 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
-                        Tech Mahindra
-                      </h4>
-                      <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm">
-                        Sep–Nov 2025
-                      </span>
+                {experience.map((exp) => (
+                  <div
+                    key={exp.company}
+                    className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="relative z-10">
+                      <div className="flex justify-between items-start mb-3 gap-2">
+                        <h4 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
+                          {exp.company}
+                        </h4>
+                        <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs whitespace-nowrap">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <p className="text-blue-300/90 font-medium mb-2">
+                        {exp.role}
+                      </p>
+                      <p className="text-gray-400 text-sm">{exp.bullets[0]}</p>
                     </div>
-                    <p className="text-blue-300/90 font-medium mb-2">
-                      Software Development Engineer
-                    </p>
-                    <p className="text-gray-400 text-sm">
-                      Worked on building innovative web applications using
-                      modern technologies.
-                    </p>
                   </div>
-                </div>
-
-                <div style={{ order: unifiedMentorsOrder }} className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-purple-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-purple-500/10 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative z-10">
-                    <div className="flex justify-between items-start mb-3">
-                      <h4 className="text-xl font-semibold text-white group-hover:text-purple-400 transition-colors">
-                        Unified Mentors
-                      </h4>
-                      <span className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm">
-                        Jun–Aug 2025
-                      </span>
-                    </div>
-                    <p className="text-purple-300/90 font-medium mb-2">
-                      Machine Learning Intern
-                    </p>
-                    <p className="text-gray-400 text-sm">
-                      Developed and implemented machine learning models for data
-                      analysis.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 

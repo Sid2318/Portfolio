@@ -4,7 +4,6 @@ import { LenisContext } from "./lenisContext";
 import { RoleContext } from "./roleContext";
 import { useRole } from "./useRole";
 import { roles } from "./content/roles";
-import RoleLanding from "./components/RoleLanding";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -59,11 +58,6 @@ export default function App() {
       setLenis(null);
     };
   }, [role]);
-
-  // No role chosen yet → show the chooser.
-  if (!role) {
-    return <RoleLanding onChoose={setRole} />;
-  }
 
   const roleConfig = roles[role];
 

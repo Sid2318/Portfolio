@@ -7,6 +7,7 @@ const GH = "https://github.com/Sid2318";
 export const allProjects = [
   {
     title: "DataPilot — AutoML Assistant",
+    short: "Streamlit AutoML platform automating the full ML pipeline with AI insights.",
     year: "2025",
     link: `${GH}/DataPilot-AutoML-Assistant`,
     image: "/images/Data-Pilot.png",
@@ -28,8 +29,10 @@ export const allProjects = [
   },
   {
     title: "AssistNow — Multi-Agent AI Incident Resolver",
+    short: "Five-agent AI system that safely auto-resolves ServiceNow incidents.",
     year: "2026",
     link: `${GH}/AssistNow`,
+    image: "/images/assistnow.svg",
     roles: ["ai"],
     featured: true,
     badge: "Multi-Agent",
@@ -48,8 +51,10 @@ export const allProjects = [
   },
   {
     title: "DataOven — Auto Context Generation Platform",
+    short: "Turns raw datasets into AI-ready context cards with quality scoring.",
     year: "2026",
     link: GH,
+    image: "/images/dataoven.svg",
     roles: ["ai"],
     featured: true,
     description: [
@@ -68,7 +73,31 @@ export const allProjects = [
     ],
   },
   {
+    title: "ServiceNow DocuMate",
+    short: "ServiceNow app that auto-builds documents from token-based templates.",
+    year: "2026",
+    link: `${GH}/ServiceNow-DocuMate`,
+    image: "/images/servicenow-documate.svg",
+    roles: ["web", "ai"],
+    featured: true,
+    badge: "ServiceNow",
+    description: [
+      "Built a custom ServiceNow scoped application that turns any table's records into formatted Word/HTML documents from reusable token-based templates — ${field} for single values and $${sub_template} for repeating rows from related tables.",
+      "Added AI template generation, live preview against real records (flagging unmapped tokens), dynamic field mapping, and multi-recipient email delivery with generated .docx attachments.",
+      "Automated generation via Business Rules (real-time) and Scheduled Jobs (batch) — one pattern for change reports, dev documentation, and incident summaries.",
+    ],
+    technologies: [
+      "ServiceNow",
+      "Scoped App",
+      "Business Rules",
+      "Flow Designer",
+      "GlideAjax",
+      "AI Generation",
+    ],
+  },
+  {
     title: "DocuMate — Agentic RAG Document Assistant",
+    short: "Agentic RAG assistant that answers questions over your PDFs & PPTX.",
     year: "2025",
     link: `${GH}/DocuMate`,
     image: "/images/docuMate.png",
@@ -89,6 +118,7 @@ export const allProjects = [
   },
   {
     title: "NexStay — AI-Powered Property Rental Platform",
+    short: "MERN property-rental platform with an AI booking chatbot.",
     year: "2025",
     link: `${GH}/NexStay`,
     image: "/images/Nexstay.png",
@@ -111,6 +141,7 @@ export const allProjects = [
   },
   {
     title: "CrispCast — Intelligent News Summarization Agent",
+    short: "AI agent that fetches and summarizes news using NLP models.",
     year: "2025",
     link: `${GH}/CrispCast`,
     image: "/images/CrispCast.png",
@@ -124,8 +155,10 @@ export const allProjects = [
   },
   {
     title: "DealBasket — Price Aggregation Platform",
+    short: "MERN price-aggregator with live scraping and WebSocket deal tracking.",
     year: "2026",
     link: `${GH}/DealBasket`,
+    image: "/images/dealbasket.jpg",
     roles: ["web"],
     featured: true,
     description: [
@@ -145,6 +178,7 @@ export const allProjects = [
   },
   {
     title: "Real-Time DDoS Attack Detection",
+    short: "Detects DDoS attacks from live network traffic using ML.",
     year: "2024",
     link: `${GH}/RealTime-DDOS-Attack-Detection`,
     image: "images/ddos.png",
@@ -164,6 +198,7 @@ export const allProjects = [
   },
   {
     title: "Skin Cancer Detection — ML & CNNs",
+    short: "Hybrid CNN-Autoencoder web app for skin-lesion cancer detection.",
     year: "2024",
     link: `${GH}/DerMyON`,
     image: "/images/skinCancer.png",
@@ -185,6 +220,7 @@ export const allProjects = [
   },
   {
     title: "Gram Nirman Mitra",
+    short: "Multiplayer Unity game for rural planning (SIH finalist).",
     year: "2024",
     link: `${GH}/Gram-Nirman-Mitra`,
     image: "/images/GramMitra.png",
@@ -208,10 +244,11 @@ export const allProjects = [
   // ---- Mini projects / experiments ----
   {
     title: "Edufy — AI-Powered Learning Platform",
+    short: "AI study companion with RAG-powered Q&A and flashcards.",
     year: "2025",
     link: `${GH}/Edufy`,
+    image: "/images/edufy.svg",
     roles: ["ai", "web"],
-    mini: true,
     icon: "🎓",
     color: "purple",
     description: [
@@ -222,6 +259,7 @@ export const allProjects = [
   },
   {
     title: "CodeSolve AI — Coding Assistant",
+    short: "Gemini-powered coding assistant for debugging and explanations.",
     year: "2025",
     link: `${GH}/CodeSolve-AI`,
     roles: ["ai", "web"],
@@ -237,10 +275,11 @@ export const allProjects = [
   },
   {
     title: "Smart Curve Guardian",
+    short: "ML + IoT system detecting blind-spot vehicle threats on curves.",
     year: "2025",
     link: `${GH}/Smart-Curve-Guardian`,
+    image: "/images/smartcurve.svg",
     roles: ["ai"],
-    mini: true,
     icon: "🚗",
     color: "orange",
     badge: "IET Published",
@@ -249,67 +288,6 @@ export const allProjects = [
       "Presented at ICRTCIS 2025 (6th International Conference on Recent Trends in Communication & Intelligent Systems).",
     ],
     technologies: ["Machine Learning", "IoT", "Computer Vision", "Python"],
-  },
-  {
-    title: "ML Notebooks",
-    year: "2024",
-    link: `${GH}/Machine-Learning`,
-    roles: ["ai"],
-    mini: true,
-    icon: "🤖",
-    color: "pink",
-    description: [
-      "Jupyter notebooks for data analysis, model training, and ML experiments.",
-    ],
-    technologies: ["Python", "Jupyter", "Pandas"],
-  },
-  {
-    title: "DeepLearning",
-    year: "2024",
-    link: `${GH}/DeepLeaning`,
-    roles: ["ai"],
-    mini: true,
-    icon: "🧮",
-    color: "red",
-    description: [
-      "Deep learning models for image classification and object detection.",
-    ],
-    technologies: ["Python", "TensorFlow", "Keras"],
-  },
-  {
-    title: "Chat Application",
-    year: "2024",
-    link: `${GH}/Chat-Application`,
-    roles: ["web"],
-    mini: true,
-    icon: "💬",
-    color: "blue",
-    description: ["Real-time chat application with live messaging and a modern UI."],
-    technologies: ["JavaScript", "Node.js", "WebSockets"],
-  },
-  {
-    title: "QuizAPP",
-    year: "2024",
-    link: `${GH}/QuizAPP--AppDev`,
-    roles: ["web"],
-    mini: true,
-    icon: "📝",
-    color: "indigo",
-    description: [
-      "Quiz application with multiple-choice questions and user authentication.",
-    ],
-    technologies: ["Java", "Android Studio"],
-  },
-  {
-    title: "GlassME",
-    year: "2024",
-    link: `${GH}/Mini-Projects/tree/main/GlassME`,
-    roles: ["web", "ai"],
-    mini: true,
-    icon: "🕶️",
-    color: "teal",
-    description: ["Apply Snapchat-style glasses filters in the browser."],
-    technologies: ["React", "CSS", "FastAPI"],
   },
 ];
 

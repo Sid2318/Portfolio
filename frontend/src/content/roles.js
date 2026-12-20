@@ -14,6 +14,8 @@ export const roles = {
     // Hero
     heroKicker: "SOFTWARE",
     heroWord: "DEVELOPER",
+    heroWordClass:
+      "text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[15rem]",
     heroLead: "Turning ideas into elegant, production-ready web apps",
     heroRest:
       "by blending clean design, solid engineering, and problem-solving to build fast, scalable products with great user experiences.",
@@ -71,13 +73,15 @@ export const roles = {
 
   ai: {
     key: "ai",
-    label: "GenAI / Agentic AI Engineer",
-    short: "GenAI",
-    tagline: "GenAI / Agentic AI Engineer",
+    label: "AI Engineer",
+    short: "AI",
+    tagline: "AI Engineer",
 
     // Hero
-    heroKicker: "GENERATIVE AI",
-    heroWord: "AGENTIC AI",
+    heroKicker: "ARTIFICIAL INTELLIGENCE",
+    heroWord: "AI ENGINEER",
+    heroWordClass:
+      "text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] 2xl:text-[11rem] whitespace-nowrap",
     heroLead: "Building intelligent, agentic systems from research to production",
     heroRest:
       "by combining machine learning, deep learning and GenAI to turn data into insight and autonomous, real-world impact.",
@@ -114,7 +118,7 @@ export const roles = {
       },
       {
         category: "Libraries",
-        skills: ["Scikit-learn", "TensorFlow", "Pandas", "NumPy", "Pydantic", "httpx"],
+        skills: ["Scikit-learn", "TensorFlow", "Pandas", "NumPy", "Pydantic"],
       },
       {
         category: "Languages",
@@ -131,7 +135,7 @@ export const roles = {
     ],
 
     // Resume
-    resumeTitle: "GenAI / Agentic AI Engineer",
+    resumeTitle: "AI Engineer",
     resumeSummary:
       "Final-year B.Tech IT student at VIT, Pune specializing in GenAI and Agentic AI. Experienced building multi-agent systems, agentic RAG applications, and deep-learning models, with two published research papers in applied AI.",
     maxFeatured: 6,

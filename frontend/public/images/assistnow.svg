@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="an-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0b2e"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <radialGradient id="an-glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="an-node" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#an-bg)"/>
+  <rect width="1200" height="750" fill="url(#an-glow)"/>
+  <!-- agent network -->
+  <g stroke="#a855f7" stroke-opacity="0.45" stroke-width="2">
+    <line x1="600" y1="250" x2="380" y2="180"/>
+    <line x1="600" y1="250" x2="820" y2="180"/>
+    <line x1="600" y1="250" x2="360" y2="330"/>
+    <line x1="600" y1="250" x2="840" y2="330"/>
+    <line x1="380" y1="180" x2="360" y2="330"/>
+    <line x1="820" y1="180" x2="840" y2="330"/>
+  </g>
+  <g>
+    <circle cx="600" cy="250" r="46" fill="url(#an-node)"/>
+    <text x="600" y="257" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Lead</text>
+    <circle cx="380" cy="180" r="34" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+    <text x="380" y="186" text-anchor="middle" fill="#e9d5ff" font-size="16">Scout</text>
+    <circle cx="820" cy="180" r="34" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+    <text x="820" y="186" text-anchor="middle" fill="#e9d5ff" font-size="16">Tester</text>
+    <circle cx="360" cy="330" r="34" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+    <text x="360" y="336" text-anchor="middle" fill="#e9d5ff" font-size="15">Solver</text>
+    <circle cx="840" cy="330" r="34" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+    <text x="840" y="336" text-anchor="middle" fill="#e9d5ff" font-size="14">Review</text>
+  </g>
+  <text x="80" y="520" fill="#ffffff" font-size="62" font-weight="800">AssistNow</text>
+  <text x="80" y="570" fill="#c4b5fd" font-size="28" font-weight="500">Multi-Agent AI Incident Resolver</text>
+  <g font-size="20" fill="#e9d5ff">
+    <rect x="80" y="610" width="180" height="42" rx="21" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="170" y="637" text-anchor="middle">Multi-Agent AI</text>
+    <rect x="276" y="610" width="90" height="42" rx="21" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="321" y="637" text-anchor="middle">LLM</text>
+    <rect x="382" y="610" width="110" height="42" rx="21" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="437" y="637" text-anchor="middle">RAG</text>
+    <rect x="508" y="610" width="170" height="42" rx="21" fill="#ffffff14" stroke="#a855f7" stroke-opacity="0.4"/>
+    <text x="593" y="637" text-anchor="middle">ServiceNow</text>
+  </g>
+</svg>

@@ -1,13 +1,27 @@
 import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 import { useRoleContext } from "../roleContext";
-import {
-  featuredProjects,
-  miniProjects,
-  projectsForRole,
-} from "../content/projects";
+import { featuredForRole, miniForRole } from "../content/selection";
 
 // Mini Project Card Component
-const MiniProjectCard = ({ project }) => {
+const MINI_PALETTE = [
+  "purple",
+  "green",
+  "orange",
+  "blue",
+  "indigo",
+  "pink",
+  "teal",
+  "red",
+];
+
+const MiniProjectCard = ({ project, index = 0 }) => {
+  const color = project.color || MINI_PALETTE[index % MINI_PALETTE.length];
+  const icon = project.icon || "🧩";
+  const desc =
+    project.short ||
+    (Array.isArray(project.description)
+      ? project.description[0]
+      : project.description);
   const colorClasses = {
     purple: "from-purple-500/20 to-purple-600/20 border-purple-500/30",
     green: "from-green-500/20 to-green-600/20 border-green-500/30",
@@ -30,11 +44,9 @@ const MiniProjectCard = ({ project }) => {
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div
-            className={`w-12 h-12 rounded-lg bg-gradient-to-br ${
-              colorClasses[project.color]
-            } flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300`}
+            className={`w-12 h-12 rounded-lg bg-gradient-to-br ${colorClasses[color]} flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300`}
           >
-            <span className="text-2xl">{project.icon}</span>
+            <span className="text-2xl">{icon}</span>
           </div>
           <div>
             <h4 className="text-white text-lg font-semibold group-hover:text-gray-100 transition-colors">
@@ -46,7 +58,7 @@ const MiniProjectCard = ({ project }) => {
         <div className="flex items-center gap-2">
           <div
             className={`w-2 h-2 rounded-full bg-gradient-to-r ${
-              colorClasses[project.color].split(" ")[0]
+              colorClasses[color].split(" ")[0]
             } opacity-60 group-hover:opacity-100 transition-opacity`}
           ></div>
           <svg
@@ -67,7 +79,7 @@ const MiniProjectCard = ({ project }) => {
 
       {/* Description */}
       <p className="text-gray-300 text-sm leading-relaxed mb-4 group-hover:text-gray-200 transition-colors">
-        {project.description}
+        {desc}
       </p>
 
       {/* Technologies */}
@@ -89,16 +101,10 @@ const MiniProjectCard = ({ project }) => {
 };
 
 export default function Projects() {
-  const { role, roleConfig } = useRoleContext();
+  const { role } = useRoleContext();
 
-  const featured = projectsForRole(featuredProjects, role).slice(
-    0,
-    roleConfig.maxFeatured
-  );
-  const minis = projectsForRole(miniProjects, role).slice(
-    0,
-    roleConfig.maxMini
-  );
+  const featured = featuredForRole(role);
+  const minis = miniForRole(role);
 
   return (
     <div id="projects" className="w-full bg-black relative">
@@ -252,6 +258,7 @@ export default function Projects() {
       </div>
 
       {/* Mini Projects Section */}
+      {minis.length > 0 && (
       <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-16">
         <div className="text-center mb-8">
           <h3 className="text-white text-2xl sm:text-3xl font-bold mb-3">
@@ -270,11 +277,11 @@ export default function Projects() {
 
           <div className="flex animate-scroll gap-6 w-max">
             {minis.map((project, index) => (
-              <MiniProjectCard key={index} project={project} />
+              <MiniProjectCard key={index} project={project} index={index} />
             ))}
             {/* Duplicate for seamless loop */}
             {minis.map((project, index) => (
-              <MiniProjectCard key={`dup-${index}`} project={project} />
+              <MiniProjectCard key={`dup-${index}`} project={project} index={index} />
             ))}
           </div>
         </div>
@@ -293,6 +300,7 @@ export default function Projects() {
           }
         `}</style>
       </div>
+      )}
     </div>
   );
 }

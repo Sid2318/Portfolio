@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { isValidRole } from "./content/roles";
+import { isValidRole, DEFAULT_ROLE } from "./content/roles";
 
+// Bare URL (no / invalid ?role=) silently falls back to the default role,
+// so visitors never see that a second version exists. The owner opens the
+// other version via ?role=<key> directly.
 const readRoleFromUrl = () => {
   const params = new URLSearchParams(window.location.search);
   const r = params.get("role");
-  return isValidRole(r) ? r : null;
+  return isValidRole(r) ? r : DEFAULT_ROLE;
 };
 
 // Manages the active role via the ?role= query param.
-// role === null  => show the landing chooser.
 export function useRole() {
   const [role, setRoleState] = useState(() => readRoleFromUrl());
 

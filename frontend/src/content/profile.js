@@ -3,14 +3,14 @@
 
 export const profile = {
   name: "Siddhi Mohol",
-  email: "siddhimohol23@gmail.com",
+  email: "moholsiddhi18@gmail.com",
   phone: "+91 90224 81265",
   location: "Pune, India",
   links: {
     linkedin: "https://www.linkedin.com/in/siddhi-m-2763a3306/",
     github: "https://github.com/Sid2318",
-    leetcode: "https://leetcode.com/u/Sidm_04/",
-    codeforces: "https://codeforces.com/",
+    leetcode: "https://leetcode.com/u/kidm_04/",
+    codeforces: "https://codeforces.com/profile/Sid1823",
   },
 
   education: {

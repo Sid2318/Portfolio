@@ -19,8 +19,8 @@ export default function Contact() {
         </svg>
       ),
       label: "Email",
-      value: "siddhimohol23@gmail.com",
-      href: "mailto:siddhimohol23@gmail.com",
+      value: "moholsiddhi18@gmail.com",
+      href: "mailto:moholsiddhi18@gmail.com",
     },
     {
       icon: (

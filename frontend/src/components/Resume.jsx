@@ -1,7 +1,7 @@
 import { FaDownload, FaTimes } from "react-icons/fa";
 import { profile } from "../content/profile";
 import { roles } from "../content/roles";
-import { resumeProjectsForRole } from "../content/projects";
+import { resumeForRole } from "../content/selection";
 
 const byRole = (arr, role) => arr.filter((x) => !x.tags || x.tags.includes(role));
 
@@ -9,10 +9,9 @@ const byRole = (arr, role) => arr.filter((x) => !x.tags || x.tags.includes(role)
 export default function Resume({ role, onClose }) {
   const cfg = roles[role];
 
-  const projects = resumeProjectsForRole(role).slice(0, cfg.resumeMaxProjects);
-  const experience = [...profile.experience].sort(
-    (a, b) => (a.order?.[role] ?? 99) - (b.order?.[role] ?? 99)
-  );
+  const projects = resumeForRole(role);
+  // Fixed year-wise order: Roche → AlgoAnalytics → Tech Mahindra.
+  const experience = profile.experience;
   const certs = byRole(profile.certificates, role).slice(0, 6);
   const skillGroups = cfg.skills;
 
@@ -59,6 +58,9 @@ export default function Resume({ role, onClose }) {
             </a>
             <a className="text-blue-700 underline" href={profile.links.leetcode}>
               LeetCode
+            </a>
+            <a className="text-blue-700 underline" href={profile.links.codeforces}>
+              Codeforces
             </a>
           </div>
         </header>
@@ -159,7 +161,7 @@ export default function Resume({ role, onClose }) {
         )}
 
         {/* Two-column footer: achievements + certificates */}
-        <div className="grid grid-cols-2 gap-6">
+        <div className="resume-two-col grid grid-cols-2 gap-6">
           <Section title="Achievements">
             <ul className="text-sm text-gray-800 space-y-0.5 list-disc pl-4">
               {profile.achievements.map((a) => (
@@ -189,6 +191,9 @@ export default function Resume({ role, onClose }) {
           .resume-controls { display: none !important; }
           #resume-sheet { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
           .resume-item { break-inside: avoid; page-break-inside: avoid; }
+          /* Single column in print for maximum ATS parseability */
+          .resume-two-col { display: block !important; }
+          .resume-two-col > section { margin-bottom: 1rem; }
           @page { margin: 12mm; }
         }
       `}</style>
