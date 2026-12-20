@@ -15,7 +15,7 @@ export const roles = {
     heroKicker: "SOFTWARE",
     heroWord: "DEVELOPER",
     heroWordClass:
-      "text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[15rem]",
+      "text-5xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[12rem] 2xl:text-[15rem] break-words",
     heroLead: "Turning ideas into elegant, production-ready web apps",
     heroRest:
       "by blending clean design, solid engineering, and problem-solving to build fast, scalable products with great user experiences.",

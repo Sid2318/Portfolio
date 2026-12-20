@@ -60,7 +60,7 @@ export default function Hero() {
               Based in Madhya Pradesh, India
             </div> */}
 
-            <div className="flex w-full lg:w-auto">
+            <div className="flex flex-col lg:flex-row w-full lg:w-auto">
               {/* Description */}
               <div className=" lg:max-w-5xl">
                 <p className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-light leading-relaxed text-white px-5">
