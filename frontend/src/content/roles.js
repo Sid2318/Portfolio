@@ -81,7 +81,7 @@ export const roles = {
     heroKicker: "ARTIFICIAL INTELLIGENCE",
     heroWord: "AI ENGINEER",
     heroWordClass:
-      "text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] 2xl:text-[11rem] whitespace-nowrap",
+      "text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[9rem] 2xl:text-[11rem] break-words lg:whitespace-nowrap",
     heroLead: "Building intelligent, agentic systems from research to production",
     heroRest:
       "by combining machine learning, deep learning and GenAI to turn data into insight and autonomous, real-world impact.",

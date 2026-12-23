@@ -6,6 +6,27 @@ Personal portfolio website, split into a **React (webpack)** frontend and a
 > Migrated from a single Next.js app to a decoupled frontend/backend structure.
 > The UI, styling (Tailwind CSS v4) and content are unchanged.
 
+## Role variants (paths)
+
+The site renders in two role variants, selected with the `?role=` query
+parameter. The same components (Hero, About, Skills, Projects, Contact, Résumé)
+are reused — only the content changes per role (see `frontend/src/content/roles.js`).
+
+| Role                   | Path                        | Notes                          |
+| ---------------------- | --------------------------- | ------------------------------ |
+| Full-Stack Web Dev     | `/?role=web`                | Default — shown for a bare URL |
+| AI Engineer            | `/?role=ai`                 | Opened directly via the link   |
+
+For example, on the dev server:
+
+```
+http://localhost:5173/?role=web   # Full-Stack Web Developer view
+http://localhost:5173/?role=ai    # AI Engineer view
+```
+
+A bare or invalid `?role=` value silently falls back to `web`
+(`DEFAULT_ROLE`), so visitors never see that a second variant exists.
+
 ## Structure
 
 ```

@@ -35,11 +35,11 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 flex flex-col justify-center min-h-screen px-4 sm:px-6 md:px-10 lg:px-16 xl:px-18">
         {/* Top Labels */}
-        <div className="flex flex-row justify-between items-center mb-0">
-          <div className="text-lg sm:text-xl font-light tracking-wider">
+        <div className="flex flex-row justify-between items-center gap-3 mb-0">
+          <div className="text-xs sm:text-lg md:text-xl font-light tracking-wider">
             {roleConfig.heroKicker}
           </div>
-          <div className="text-lg sm:text-xl font-light tracking-wider">
+          <div className="text-xs sm:text-lg md:text-xl font-light tracking-wider whitespace-nowrap">
             SCROLL TO EXPLORE
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function Hero() {
                   {/* View Resume Button */}
                   <button
                     onClick={openResume}
-                    className="flex items-center space-x-2 bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-xl text-base mx-29 mb-10"
+                    className="flex items-center space-x-2 bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-xl text-base mb-10 sm:mr-4 lg:mr-16"
                   >
                     <FaEye size={18} />
                     <span>View Resume</span>
