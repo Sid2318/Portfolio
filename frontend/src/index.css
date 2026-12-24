@@ -25,6 +25,15 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* Hide scrollbar (used by mobile navbar overflow fallback) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -128,16 +128,16 @@ export default function Projects() {
 
       {/* Projects Navigation Bar */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 mb-8">
-        <div className="bg-gray-800/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-4">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-              <h3 className="text-white text-xl font-bold">Featured Projects</h3>
-              <span className="bg-gray-700/50 text-gray-300 px-2 py-1 rounded-md text-xs font-medium">
+        <div className="bg-gray-800/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-3 sm:p-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <div className="w-2 h-2 shrink-0 bg-green-400 rounded-full animate-pulse"></div>
+              <h3 className="text-white text-lg sm:text-xl font-bold truncate">Featured Projects</h3>
+              <span className="shrink-0 bg-gray-700/50 text-gray-300 px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap">
                 {featured.length} Projects
               </span>
             </div>
-            <div className="flex items-center gap-2 text-gray-300 text-sm">
+            <div className="flex items-center gap-2 text-gray-300 text-xs sm:text-sm whitespace-nowrap">
               <span>Scroll to explore</span>
               <svg
                 className="w-4 h-4 animate-bounce"
@@ -173,7 +173,7 @@ export default function Projects() {
               key={index}
               itemClassName="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-xl shadow-2xl min-h-[350px] lg:min-h-[400px]"
             >
-              <div className="h-full flex flex-col lg:flex-row gap-6 p-6">
+              <div className="h-full flex flex-col lg:flex-row gap-4 sm:gap-6 p-4 sm:p-6">
                 {/* Project Image */}
                 <div className="flex-shrink-0 w-full lg:w-2/5 relative">
                   {project.image && (

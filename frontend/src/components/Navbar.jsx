@@ -12,10 +12,10 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 p-4 sm:p-6">
+    <nav className="fixed top-0 left-0 right-0 z-50 p-3 sm:p-6">
       <div className="flex justify-center items-center">
         {/* Nav links */}
-        <div className="flex space-x-1 sm:space-x-2 bg-black/20 backdrop-blur-md rounded-full px-4 sm:px-6 py-2 border border-white/10">
+        <div className="flex items-center max-w-full overflow-x-auto no-scrollbar space-x-0.5 sm:space-x-2 bg-black/20 backdrop-blur-md rounded-full px-2 sm:px-6 py-1.5 sm:py-2 border border-white/10">
           {navItems.map((item) => {
             const isActive = activeButton === item.id;
             return (
@@ -23,8 +23,8 @@ export default function Navbar() {
                 key={item.id}
                 href={item.href}
                 className={`
-                  relative px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-300
-                  tracking-wide uppercase transition-all duration-300 ease-out
+                  relative whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm font-medium text-gray-300
+                  tracking-normal sm:tracking-wide uppercase transition-all duration-300 ease-out
                   group focus:outline-none focus:ring-2 focus:ring-white/50
                   focus:ring-offset-2 focus:ring-offset-black/20 rounded-lg
                   ${isActive ? "text-white font-bold" : "hover:text-white hover:font-semibold"}
