@@ -14,6 +14,90 @@ const MINI_PALETTE = [
   "red",
 ];
 
+// Inner content of a featured project card. Shared between the desktop
+// ScrollStack cards and the plain mobile vertical list so markup stays in sync.
+const FeaturedCardInner = ({ project, index }) => (
+  <div className="h-full flex flex-col lg:flex-row gap-4 sm:gap-6 p-4 sm:p-6">
+    {/* Project Image */}
+    <div className="flex-shrink-0 w-full lg:w-2/5 relative">
+      {project.image && (
+        <div className="relative overflow-hidden rounded-xl border border-gray-600/30 bg-gray-900/20 h-48 sm:h-64 lg:h-full">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+        </div>
+      )}
+    </div>
+
+    {/* Project Info */}
+    <div className="flex-1 flex flex-col justify-between min-h-0">
+      {/* Header */}
+      <div className="mb-4">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 mb-3">
+          <div className="flex-1">
+            <h3 className="text-white text-xl lg:text-2xl font-bold mb-2 leading-tight">
+              {project.title}
+            </h3>
+            <div className="text-gray-300 text-sm font-medium">
+              Project #{(index + 1).toString().padStart(2, "0")} •{" "}
+              {project.year}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            {project.badge && (
+              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 py-1.5 rounded-full text-xs font-bold">
+                {project.badge}
+              </span>
+            )}
+            {project.link && project.link !== "#" && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-blue-500/20 border border-blue-500/40 text-blue-400 px-3 py-1.5 rounded-md text-xs font-medium hover:bg-blue-500/30 transition-colors duration-200"
+              >
+                View Project
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Description */}
+      <div className="space-y-3 mb-4 flex-1">
+        {project.description.map((desc, i) => (
+          <p
+            key={i}
+            className="text-gray-300 leading-relaxed text-sm font-normal"
+          >
+            • {desc}
+          </p>
+        ))}
+      </div>
+
+      {/* Technologies */}
+      <div>
+        <h4 className="text-gray-300 text-sm font-semibold mb-2 uppercase tracking-wider">
+          Tech Stack
+        </h4>
+        <div className="flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="bg-gray-700/40 border border-gray-600/40 text-gray-200 px-2 py-1 rounded-md text-xs font-medium hover:bg-gray-600/40 hover:border-gray-500/40 transition-all duration-200"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 const MiniProjectCard = ({ project, index = 0 }) => {
   const color = project.color || MINI_PALETTE[index % MINI_PALETTE.length];
   const icon = project.icon || "🧩";
@@ -157,8 +241,21 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* ScrollStack Container */}
-      <div className="relative z-10 max-w-8xl mx-auto px-4 mb-16">
+      {/* Featured projects — mobile/tablet: plain vertical cards (the pinned
+          ScrollStack effect overlaps on small screens, so it's desktop-only). */}
+      <div className="lg:hidden relative z-10 max-w-3xl mx-auto px-4 mb-16 flex flex-col gap-6">
+        {featured.map((project, index) => (
+          <div
+            key={index}
+            className="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden"
+          >
+            <FeaturedCardInner project={project} index={index} />
+          </div>
+        ))}
+      </div>
+
+      {/* Featured projects — desktop: pinned ScrollStack effect */}
+      <div className="hidden lg:block relative z-10 max-w-8xl mx-auto px-4 mb-16">
         <ScrollStack
           useWindowScroll={true}
           itemDistance={90}
@@ -171,87 +268,9 @@ export default function Projects() {
           {featured.map((project, index) => (
             <ScrollStackItem
               key={index}
-              itemClassName="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-xl shadow-2xl min-h-[350px] lg:min-h-[400px]"
+              itemClassName="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-xl shadow-2xl min-h-[400px]"
             >
-              <div className="h-full flex flex-col lg:flex-row gap-4 sm:gap-6 p-4 sm:p-6">
-                {/* Project Image */}
-                <div className="flex-shrink-0 w-full lg:w-2/5 relative">
-                  {project.image && (
-                    <div className="relative overflow-hidden rounded-xl border border-gray-600/30 bg-gray-900/20 h-64 lg:h-full">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Project Info */}
-                <div className="flex-1 flex flex-col justify-between min-h-0">
-                  {/* Header */}
-                  <div className="mb-4">
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 mb-3">
-                      <div className="flex-1">
-                        <h3 className="text-white text-xl lg:text-2xl font-bold mb-2 leading-tight">
-                          {project.title}
-                        </h3>
-                        <div className="text-gray-300 text-sm font-medium">
-                          Project #{(index + 1).toString().padStart(2, "0")} •{" "}
-                          {project.year}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        {project.badge && (
-                          <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 py-1.5 rounded-full text-xs font-bold">
-                            {project.badge}
-                          </span>
-                        )}
-                        {project.link && project.link !== "#" && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-blue-500/20 border border-blue-500/40 text-blue-400 px-3 py-1.5 rounded-md text-xs font-medium hover:bg-blue-500/30 transition-colors duration-200"
-                          >
-                            View Project
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <div className="space-y-3 mb-4 flex-1">
-                    {project.description.map((desc, i) => (
-                      <p
-                        key={i}
-                        className="text-gray-300 leading-relaxed text-sm font-normal"
-                      >
-                        • {desc}
-                      </p>
-                    ))}
-                  </div>
-
-                  {/* Technologies */}
-                  <div>
-                    <h4 className="text-gray-300 text-sm font-semibold mb-2 uppercase tracking-wider">
-                      Tech Stack
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="bg-gray-700/40 border border-gray-600/40 text-gray-200 px-2 py-1 rounded-md text-xs font-medium hover:bg-gray-600/40 hover:border-gray-500/40 transition-all duration-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <FeaturedCardInner project={project} index={index} />
             </ScrollStackItem>
           ))}
         </ScrollStack>

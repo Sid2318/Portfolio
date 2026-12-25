@@ -45,14 +45,14 @@ const Skills = () => {
               }}
             >
               {/* Category Header */}
-              <div className="mb-4">
-                <div className="flex items-center gap-3 mb-3">
+              <div className="mb-3">
+                <div className="flex items-center gap-2.5 mb-2">
                   <div
-                    className={`w-6 h-6 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center`}
+                    className={`w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center shrink-0`}
                   >
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                    <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full"></div>
                   </div>
-                  <h3 className="text-white text-xl sm:text-2xl font-bold">
+                  <h3 className="text-white text-lg sm:text-2xl font-bold">
                     {category.category}
                   </h3>
                 </div>
@@ -63,22 +63,20 @@ const Skills = () => {
 
               {/* Skills Container */}
               <div
-                className={`${category.bgColor} ${category.borderColor} border backdrop-blur-sm rounded-xl p-4 transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-2xl`}
+                className={`${category.bgColor} ${category.borderColor} border backdrop-blur-sm rounded-xl p-3 sm:p-4 transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-2xl`}
               >
-                <div className="grid grid-cols-2 gap-2">
+                <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill, index) => (
-                    <div
+                    <span
                       key={skill}
-                      className={`${category.borderColor} border ${category.hoverColor} rounded-lg px-3 py-2 text-center transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer group/skill`}
+                      className={`${category.borderColor} border ${category.hoverColor} rounded-full px-3 py-1.5 text-gray-300 hover:text-white font-medium text-xs sm:text-sm whitespace-nowrap transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer`}
                       style={{
                         animationDelay: `${categoryIndex * 200 + index * 50}ms`,
                         animation: "slideInScale 0.6s ease-out forwards",
                       }}
                     >
-                      <span className="text-gray-300 group-hover/skill:text-white font-medium text-sm transition-colors duration-300">
-                        {skill}
-                      </span>
-                    </div>
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
