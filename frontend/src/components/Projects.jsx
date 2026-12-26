@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 import { useRoleContext } from "../roleContext";
 import { featuredForRole, miniForRole } from "../content/selection";
@@ -122,21 +123,21 @@ const MiniProjectCard = ({ project, index = 0 }) => {
       href={project.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex-shrink-0 w-80 bg-gradient-to-br from-gray-800/20 to-gray-900/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-6 hover:bg-gradient-to-br hover:from-gray-700/30 hover:to-gray-800/30 hover:border-gray-500/40 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gray-900/20 cursor-pointer block relative"
+      className="group flex-shrink-0 w-44 sm:w-72 lg:w-80 bg-gradient-to-br from-gray-800/20 to-gray-900/20 border border-gray-600/30 backdrop-blur-sm rounded-xl p-3 sm:p-6 hover:bg-gradient-to-br hover:from-gray-700/30 hover:to-gray-800/30 hover:border-gray-500/40 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gray-900/20 cursor-pointer block relative"
     >
       {/* Header */}
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex items-start justify-between mb-3 sm:mb-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div
-            className={`w-12 h-12 rounded-lg bg-gradient-to-br ${colorClasses[color]} flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300`}
+            className={`w-9 h-9 sm:w-12 sm:h-12 shrink-0 rounded-lg bg-gradient-to-br ${colorClasses[color]} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
           >
-            <span className="text-2xl">{icon}</span>
+            <span className="text-lg sm:text-2xl">{icon}</span>
           </div>
-          <div>
-            <h4 className="text-white text-lg font-semibold group-hover:text-gray-100 transition-colors">
+          <div className="min-w-0">
+            <h4 className="text-white text-sm sm:text-lg font-semibold leading-tight group-hover:text-gray-100 transition-colors">
               {project.title}
             </h4>
-            <p className="text-gray-400 text-sm">{project.year}</p>
+            <p className="text-gray-400 text-xs sm:text-sm">{project.year}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -162,16 +163,16 @@ const MiniProjectCard = ({ project, index = 0 }) => {
       </div>
 
       {/* Description */}
-      <p className="text-gray-300 text-sm leading-relaxed mb-4 group-hover:text-gray-200 transition-colors">
+      <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-3 sm:line-clamp-none group-hover:text-gray-200 transition-colors">
         {desc}
       </p>
 
       {/* Technologies */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {project.technologies.map((tech) => (
           <span
             key={tech}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium bg-gray-700/40 border border-gray-600/40 text-gray-300 group-hover:bg-gray-600/50 group-hover:border-gray-500/50 transition-all duration-200`}
+            className={`px-2 py-0.5 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium bg-gray-700/40 border border-gray-600/40 text-gray-300 group-hover:bg-gray-600/50 group-hover:border-gray-500/50 transition-all duration-200`}
           >
             {tech}
           </span>
@@ -190,12 +191,28 @@ export default function Projects() {
   const featured = featuredForRole(role);
   const minis = miniForRole(role);
 
+  // Mobile only: tapping a featured image tile opens this project in a modal.
+  const [activeProject, setActiveProject] = useState(null);
+
+  // Lock background scroll and allow Escape to close while the modal is open.
+  useEffect(() => {
+    if (!activeProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setActiveProject(null);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeProject]);
+
   return (
     <div id="projects" className="w-full bg-black relative">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900/5 via-gray-800/5 to-gray-700/5"></div>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-gray-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-gray-400/5 rounded-full blur-3xl"></div>
+      <div className="hidden sm:block absolute top-20 left-10 w-72 h-72 bg-gray-500/5 rounded-full blur-3xl"></div>
+      <div className="hidden sm:block absolute bottom-20 right-10 w-96 h-96 bg-gray-400/5 rounded-full blur-3xl"></div>
 
       {/* Section Title */}
       <div className="relative z-10 text-center pt-20 pb-12 px-4">
@@ -222,9 +239,10 @@ export default function Projects() {
               </span>
             </div>
             <div className="flex items-center gap-2 text-gray-300 text-xs sm:text-sm whitespace-nowrap">
-              <span>Scroll to explore</span>
+              <span className="lg:hidden">Tap an image to view</span>
+              <span className="hidden lg:inline">Scroll to explore</span>
               <svg
-                className="w-4 h-4 animate-bounce"
+                className="hidden lg:block w-4 h-4 animate-bounce"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -241,8 +259,40 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Featured projects — pinned ScrollStack effect on all screen sizes */}
-      <div className="block relative z-10 max-w-8xl mx-auto px-4 mb-16">
+      {/* Featured projects — mobile/tablet: image tiles (3 per row) that open a
+          modal with the full project details on tap. */}
+      <div className="lg:hidden relative z-10 max-w-3xl mx-auto px-4 mb-16">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {featured.map((project, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setActiveProject(project)}
+              className="group relative aspect-square overflow-hidden rounded-lg border border-gray-600/30 bg-gray-900/40 focus:outline-none focus:ring-2 focus:ring-blue-400/60"
+              aria-label={`View ${project.title}`}
+            >
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 group-active:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center p-2 text-center text-gray-300 text-[11px] font-medium">
+                  {project.title}
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+              <span className="absolute bottom-1 left-1 right-1 text-white text-[10px] font-semibold leading-tight line-clamp-2 text-left">
+                {project.title}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Featured projects — desktop: pinned ScrollStack effect */}
+      <div className="hidden lg:block relative z-10 max-w-8xl mx-auto px-4 mb-16">
         <ScrollStack
           useWindowScroll={true}
           itemDistance={90}
@@ -263,6 +313,55 @@ export default function Projects() {
         </ScrollStack>
       </div>
 
+      {/* Featured project modal (mobile) */}
+      {activeProject && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setActiveProject(null)}
+        >
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+          {/* Modal panel */}
+          <div
+            className="relative z-10 w-full max-w-lg bg-gray-900 border border-gray-600/40 rounded-2xl shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button — pinned, always visible */}
+            <button
+              type="button"
+              onClick={() => setActiveProject(null)}
+              aria-label="Close"
+              className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 border border-gray-600/50 text-gray-200 hover:bg-black/80 hover:text-white transition-colors"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+
+            {/* Scrollable content */}
+            <div className="max-h-[85vh] overflow-y-auto">
+              <FeaturedCardInner
+                project={activeProject}
+                index={featured.indexOf(activeProject)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Mini Projects Section — sits above the featured stack (higher z + solid
           background) so the last pinned card scrolls cleanly underneath it
           instead of overlapping into this section on small screens. */}
@@ -280,10 +379,10 @@ export default function Projects() {
 
         {/* Horizontal Scrolling Animation */}
         <div className="relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent z-10"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent z-10"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
 
-          <div className="flex animate-scroll gap-6 w-max">
+          <div className="flex animate-scroll gap-3 sm:gap-6 w-max">
             {minis.map((project, index) => (
               <MiniProjectCard key={index} project={project} index={index} />
             ))}

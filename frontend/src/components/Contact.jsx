@@ -103,8 +103,8 @@ export default function Contact() {
     <div id="contact" className="w-full bg-black relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900/5 via-gray-800/5 to-gray-700/5"></div>
-      <div className="absolute top-20 left-4 sm:left-10 w-56 h-56 sm:w-72 sm:h-72 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-20 right-4 sm:right-10 w-72 h-72 sm:w-96 sm:h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="hidden sm:block absolute top-20 left-4 sm:left-10 w-56 h-56 sm:w-72 sm:h-72 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="hidden sm:block absolute bottom-20 right-4 sm:right-10 w-72 h-72 sm:w-96 sm:h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         {/* Heading */}
