@@ -262,7 +262,7 @@ export default function Projects() {
       {/* Featured projects — mobile/tablet: image tiles (3 per row) that open a
           modal with the full project details on tap. */}
       <div className="lg:hidden relative z-10 max-w-3xl mx-auto px-4 mb-16">
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {featured.map((project, index) => (
             <button
               key={index}
@@ -283,7 +283,7 @@ export default function Projects() {
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-              <span className="absolute bottom-1 left-1 right-1 text-white text-[10px] font-semibold leading-tight line-clamp-2 text-left">
+              <span className="absolute bottom-1.5 left-2 right-2 text-white text-xs font-semibold leading-tight line-clamp-2 text-left">
                 {project.title}
               </span>
             </button>
