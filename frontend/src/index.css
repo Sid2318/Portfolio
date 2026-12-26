@@ -147,7 +147,16 @@ html.lenis body {
   * {
     @apply border-border outline-ring/50;
   }
+  /* The whole site is dark by design. Declaring color-scheme and a real black
+     base stops mobile browsers (Chrome Android "Auto Dark Theme") from
+     re-darkening the page, which was washing out text/elements on phones set
+     to dark mode. Also prevents a white flash / white overscroll area. */
+  html {
+    color-scheme: dark;
+    background-color: #000;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: #000;
   }
 }

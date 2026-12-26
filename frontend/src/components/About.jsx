@@ -104,7 +104,7 @@ const About = () => {
                 <h3 className="text-xl font-bold text-white">Experience</h3>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="grid grid-cols-1 gap-2.5 sm:gap-4">
                 {experience.map((exp) => (
                   <div
                     key={exp.company}
