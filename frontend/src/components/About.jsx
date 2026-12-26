@@ -180,37 +180,37 @@ const About = () => {
             <div className="h-0.5 w-8 bg-gradient-to-r from-white to-gray-400"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-6 hover:border-orange-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-orange-500/10 relative overflow-hidden">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6">
+            <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-4 sm:p-6 hover:border-orange-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-orange-500/10 relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="relative z-10">
-                <h4 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors mb-3">
+                <h4 className="text-base sm:text-xl font-semibold text-white group-hover:text-orange-400 transition-colors mb-3">
                   The Future of Skin Cancer Detection: ML & CNNs
                 </h4>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-sm">
+                  <span className="px-2 sm:px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs sm:text-sm">
                     IEEE ICDICI 2024
                   </span>
                 </div>
-                <p className="text-gray-400 text-sm">
+                <p className="text-gray-400 text-xs sm:text-sm">
                   Research paper on innovative machine learning applications for
                   early skin cancer detection.
                 </p>
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-6 hover:border-orange-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-orange-500/10 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-4 sm:p-6 hover:border-orange-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-orange-500/10 relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="relative z-10">
-                <h4 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors mb-3">
+                <h4 className="text-base sm:text-xl font-semibold text-white group-hover:text-orange-400 transition-colors mb-3">
                   Smart Curve Guardian: Real-Time Vehicle Threat Detection
                 </h4>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-sm">
+                  <span className="px-2 sm:px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs sm:text-sm">
                     IET ICRTCIS 2025
                   </span>
                 </div>
-                <p className="text-gray-400 text-sm">
+                <p className="text-gray-400 text-xs sm:text-sm">
                   Research on real-time computer vision systems for vehicle
                   threat detection on curved roads.
                 </p>

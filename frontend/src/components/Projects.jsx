@@ -241,21 +241,8 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Featured projects — mobile/tablet: plain vertical cards (the pinned
-          ScrollStack effect overlaps on small screens, so it's desktop-only). */}
-      <div className="lg:hidden relative z-10 max-w-3xl mx-auto px-4 mb-16 flex flex-col gap-6">
-        {featured.map((project, index) => (
-          <div
-            key={index}
-            className="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden"
-          >
-            <FeaturedCardInner project={project} index={index} />
-          </div>
-        ))}
-      </div>
-
-      {/* Featured projects — desktop: pinned ScrollStack effect */}
-      <div className="hidden lg:block relative z-10 max-w-8xl mx-auto px-4 mb-16">
+      {/* Featured projects — pinned ScrollStack effect on all screen sizes */}
+      <div className="block relative z-10 max-w-8xl mx-auto px-4 mb-16">
         <ScrollStack
           useWindowScroll={true}
           itemDistance={90}
@@ -276,9 +263,11 @@ export default function Projects() {
         </ScrollStack>
       </div>
 
-      {/* Mini Projects Section */}
+      {/* Mini Projects Section — sits above the featured stack (higher z + solid
+          background) so the last pinned card scrolls cleanly underneath it
+          instead of overlapping into this section on small screens. */}
       {minis.length > 0 && (
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-16">
+      <div className="relative z-20 bg-black max-w-7xl mx-auto px-4 pt-14 sm:pt-8 pb-16">
         <div className="text-center mb-8">
           <h3 className="text-white text-2xl sm:text-3xl font-bold mb-3">
             Mini Projects & Experiments

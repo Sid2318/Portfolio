@@ -4,7 +4,7 @@ import { LenisContext } from "../lenisContext";
 
 export const ScrollStackItem = ({ children, itemClassName = "" }) => (
   <div
-    className={`scroll-stack-card relative w-full h-72 my-6 p-8 sm:p-10 lg:p-12 rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top will-change-transform ${itemClassName}`.trim()}
+    className={`scroll-stack-card relative w-full min-h-72 my-6 p-3 sm:p-8 md:p-10 lg:p-12 rounded-3xl sm:rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top will-change-transform ${itemClassName}`.trim()}
     style={{
       backfaceVisibility: "hidden",
       transformStyle: "preserve-3d",
@@ -377,7 +377,7 @@ const ScrollStack = ({
         willChange: "scroll-position",
       }}
     >
-      <div className="scroll-stack-inner pt-[5vh] px-8 sm:px-12 lg:px-20 pb-[20rem] min-h-[80vh]">
+      <div className="scroll-stack-inner pt-[5vh] px-2 sm:px-12 lg:px-20 pb-[20rem] min-h-[80vh]">
         {children}
         {/* Spacer so the last pin can release cleanly */}
         <div className="scroll-stack-end w-full h-px" />
