@@ -24,7 +24,7 @@ const Skills = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
         <div className="text-center mb-10 sm:mb-12 mt-1.5">
-          <h2 className="text-white text-4xl sm:text-5xl lg:text-6xl font-black mb-4 bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
+          <h2 className="text-white text-4xl sm:text-5xl lg:text-6xl font-black mb-4 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-400 bg-clip-text text-transparent">
             {roleConfig.skillsHeading}
           </h2>
           <div className="w-24 h-0.5 bg-gradient-to-r from-gray-400 to-white mx-auto rounded-full"></div>

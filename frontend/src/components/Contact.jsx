@@ -111,7 +111,7 @@ export default function Contact() {
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-4">
             <span className="text-white">Let&apos;s </span>
-            <span className="bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-gray-200 via-gray-300 to-gray-400 bg-clip-text text-transparent">
               Connect
             </span>
           </h2>

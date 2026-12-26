@@ -199,7 +199,7 @@ export default function Projects() {
 
       {/* Section Title */}
       <div className="relative z-10 text-center pt-20 pb-12 px-4">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-400 bg-clip-text text-transparent">
           PROJECTS
         </h2>
         <div className="w-24 h-0.5 bg-gradient-to-r from-gray-400 to-white mx-auto rounded-full"></div>
@@ -255,7 +255,7 @@ export default function Projects() {
           {featured.map((project, index) => (
             <ScrollStackItem
               key={index}
-              itemClassName="bg-gray-800/20 border border-gray-600/30 backdrop-blur-lg rounded-xl shadow-2xl min-h-[400px]"
+              itemClassName="bg-gray-800/20 border border-gray-600/30 lg:backdrop-blur-lg rounded-xl shadow-2xl min-h-[400px]"
             >
               <FeaturedCardInner project={project} index={index} />
             </ScrollStackItem>

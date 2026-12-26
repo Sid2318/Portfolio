@@ -4,7 +4,7 @@ import { LenisContext } from "../lenisContext";
 
 export const ScrollStackItem = ({ children, itemClassName = "" }) => (
   <div
-    className={`scroll-stack-card relative w-full min-h-72 my-6 p-3 sm:p-8 md:p-10 lg:p-12 rounded-3xl sm:rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top will-change-transform ${itemClassName}`.trim()}
+    className={`scroll-stack-card relative w-full min-h-72 my-4 lg:my-6 p-3 sm:p-8 md:p-10 lg:p-12 rounded-3xl sm:rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top lg:will-change-transform ${itemClassName}`.trim()}
     style={{
       backfaceVisibility: "hidden",
       transformStyle: "preserve-3d",
@@ -293,6 +293,31 @@ const ScrollStack = ({
     cardsRef.current = cards;
     const transformsCache = lastTransformsRef.current;
 
+    // The pinned effect rewrites every card's transform on each scroll frame.
+    // On touch / small screens that per-frame transform (on blurred cards)
+    // makes scrolling heavy and "vibrate" on real devices. So run the effect
+    // only on desktop-sized screens; elsewhere the cards just scroll natively.
+    const runPinEffect =
+      typeof window === "undefined" ||
+      window.matchMedia("(min-width: 1024px)").matches;
+
+    if (!runPinEffect) {
+      // Leave cards in normal flow with no transforms/margins or will-change.
+      cards.forEach((card) => {
+        card.style.transform = "";
+        card.style.webkitTransform = "";
+        card.style.filter = "";
+        card.style.marginBottom = "";
+        card.style.willChange = "";
+        card.style.perspective = "";
+        card.style.webkitPerspective = "";
+      });
+      return () => {
+        cardsRef.current = [];
+        transformsCache.clear();
+      };
+    }
+
     cards.forEach((card, i) => {
       if (i < cards.length - 1) {
         card.style.marginBottom = `${itemDistance}px`;
@@ -377,7 +402,7 @@ const ScrollStack = ({
         willChange: "scroll-position",
       }}
     >
-      <div className="scroll-stack-inner pt-[5vh] px-2 sm:px-12 lg:px-20 pb-[20rem] min-h-[80vh]">
+      <div className="scroll-stack-inner pt-[2vh] lg:pt-[5vh] px-2 sm:px-12 lg:px-20 pb-8 lg:pb-[20rem] min-h-0 lg:min-h-[80vh]">
         {children}
         {/* Spacer so the last pin can release cleanly */}
         <div className="scroll-stack-end w-full h-px" />
