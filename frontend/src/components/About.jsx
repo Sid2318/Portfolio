@@ -1,6 +1,53 @@
 import { useRoleContext } from "../roleContext";
 import { profile } from "../content/profile";
 
+const achievements = [
+  {
+    emoji: "🏆",
+    title: "SIH'24 Finalist",
+    result: "Runner Up",
+    glow: "from-yellow-500/20 to-orange-500/10",
+    border: "border-yellow-500/20",
+    borderHover: "group-hover:border-yellow-500/40",
+    iconColor: "text-yellow-400",
+    iconBg: "bg-yellow-400/10",
+    subColor: "text-yellow-300/80",
+  },
+  {
+    emoji: "🚀",
+    title: "Innovate & Inspire S13",
+    result: "Winner",
+    glow: "from-purple-500/20 to-blue-500/10",
+    border: "border-purple-500/20",
+    borderHover: "group-hover:border-purple-500/40",
+    iconColor: "text-purple-400",
+    iconBg: "bg-purple-400/10",
+    subColor: "text-purple-300/80",
+  },
+  {
+    emoji: "🎯",
+    title: "ISIH'24 Winner",
+    result: "Winner",
+    glow: "from-green-500/20 to-teal-500/10",
+    border: "border-green-500/20",
+    borderHover: "group-hover:border-green-500/40",
+    iconColor: "text-green-400",
+    iconBg: "bg-green-400/10",
+    subColor: "text-green-300/80",
+  },
+  {
+    emoji: "🏅",
+    title: "National RollBall Champion",
+    result: "2nd Place",
+    glow: "from-red-500/20 to-pink-500/10",
+    border: "border-red-500/20",
+    borderHover: "group-hover:border-red-500/40",
+    iconColor: "text-red-400",
+    iconBg: "bg-red-400/10",
+    subColor: "text-red-300/80",
+  },
+];
+
 const About = () => {
   const { roleConfig } = useRoleContext();
   // Fixed year-wise order (most recent first): Roche → AlgoAnalytics → Tech Mahindra.
@@ -57,26 +104,26 @@ const About = () => {
                 <h3 className="text-xl font-bold text-white">Experience</h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                 {experience.map((exp) => (
                   <div
                     key={exp.company}
-                    className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden"
+                    className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm border border-gray-700/30 rounded-xl p-3 sm:p-5 hover:border-blue-500/40 transition-all duration-300 group hover:shadow-lg hover:shadow-blue-500/10 relative overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     <div className="relative z-10">
-                      <div className="flex justify-between items-start mb-3 gap-2">
-                        <h4 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
+                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 sm:mb-3 gap-1.5 sm:gap-2">
+                        <h4 className="text-base sm:text-xl font-semibold text-white group-hover:text-blue-400 transition-colors leading-tight">
                           {exp.company}
                         </h4>
-                        <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs whitespace-nowrap">
+                        <span className="self-start px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded-full text-[11px] sm:text-xs whitespace-nowrap">
                           {exp.period}
                         </span>
                       </div>
-                      <p className="text-blue-300/90 font-medium mb-2">
+                      <p className="text-blue-300/90 font-medium text-sm sm:text-base mb-1.5 sm:mb-2">
                         {exp.role}
                       </p>
-                      <p className="text-gray-400 text-sm">{exp.bullets[0]}</p>
+                      <p className="text-gray-400 text-xs sm:text-sm">{exp.bullets[0]}</p>
                     </div>
                   </div>
                 ))}
@@ -90,66 +137,34 @@ const About = () => {
                 <h3 className="text-xl font-bold text-white">Achievements</h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm rounded-xl overflow-hidden group relative">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-yellow-500/20 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="border border-yellow-500/20 group-hover:border-yellow-500/40 p-4 transition-colors duration-300 relative z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-yellow-400 text-xl bg-yellow-400/10 p-2 rounded-full">
-                        🏆
-                      </span>
-                      <h4 className="text-white font-bold text-lg">
-                        SIH&apos;24 Finalist
-                      </h4>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                {achievements.map((ach) => (
+                  <div
+                    key={ach.title}
+                    className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm rounded-xl overflow-hidden group relative"
+                  >
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-tr ${ach.glow} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                    ></div>
+                    <div
+                      className={`border ${ach.border} ${ach.borderHover} p-3 sm:p-4 transition-colors duration-300 relative z-10 h-full`}
+                    >
+                      <div className="flex items-center gap-2 sm:gap-3 mb-2">
+                        <span
+                          className={`${ach.iconColor} text-lg sm:text-xl ${ach.iconBg} p-1.5 sm:p-2 rounded-full shrink-0`}
+                        >
+                          {ach.emoji}
+                        </span>
+                        <h4 className="text-white font-bold text-sm sm:text-lg leading-tight">
+                          {ach.title}
+                        </h4>
+                      </div>
+                      <p className={`${ach.subColor} text-xs sm:text-sm`}>
+                        {ach.result}
+                      </p>
                     </div>
-                    <p className="text-yellow-300/80 text-sm">Runner Up</p>
                   </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm rounded-xl overflow-hidden group relative">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="border border-purple-500/20 group-hover:border-purple-500/40 p-4 transition-colors duration-300 relative z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-purple-400 text-xl bg-purple-400/10 p-2 rounded-full">
-                        🚀
-                      </span>
-                      <h4 className="text-white font-bold text-lg">
-                        Innovate & Inspire S13
-                      </h4>
-                    </div>
-                    <p className="text-purple-300/80 text-sm">Winner</p>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm rounded-xl overflow-hidden group relative">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-green-500/20 to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="border border-green-500/20 group-hover:border-green-500/40 p-4 transition-colors duration-300 relative z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-green-400 text-xl bg-green-400/10 p-2 rounded-full">
-                        🎯
-                      </span>
-                      <h4 className="text-white font-bold text-lg">
-                        ISIH&apos;24 Winner
-                      </h4>
-                    </div>
-                    <p className="text-green-300/80 text-sm">Winner</p>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-gray-900/40 to-gray-800/40 backdrop-blur-sm rounded-xl overflow-hidden group relative">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-red-500/20 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="border border-red-500/20 group-hover:border-red-500/40 p-4 transition-colors duration-300 relative z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-red-400 text-xl bg-red-400/10 p-2 rounded-full">
-                        🏅
-                      </span>
-                      <h4 className="text-white font-bold text-lg">
-                        National RollBall Champion
-                      </h4>
-                    </div>
-                    <p className="text-red-300/80 text-sm">2nd Place</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

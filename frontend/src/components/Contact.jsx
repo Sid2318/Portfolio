@@ -131,7 +131,7 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {accounts.map((item) => (
                 <a
                   key={item.label}
@@ -139,18 +139,18 @@ export default function Contact() {
                   {...(item.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="group flex items-center gap-4 p-4 rounded-xl bg-gray-800/20 border border-gray-700/30 backdrop-blur-sm hover:bg-gray-700/30 hover:border-gray-600/50 transition-all duration-300"
+                  className="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl bg-gray-800/20 border border-gray-700/30 backdrop-blur-sm hover:bg-gray-700/30 hover:border-gray-600/50 transition-all duration-300"
                 >
                   <div
-                    className={`shrink-0 w-11 h-11 rounded-lg bg-gray-900/40 border border-gray-700/40 flex items-center justify-center ${item.color} group-hover:scale-110 transition-transform duration-300`}
+                    className={`shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-gray-900/40 border border-gray-700/40 flex items-center justify-center ${item.color} group-hover:scale-110 transition-transform duration-300`}
                   >
                     {item.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-white font-semibold text-sm sm:text-base">
+                    <p className="text-white font-semibold text-sm sm:text-base leading-tight">
                       {item.label}
                     </p>
-                    <p className="text-gray-400 text-sm truncate group-hover:text-gray-300 transition-colors">
+                    <p className="text-gray-400 text-xs sm:text-sm truncate group-hover:text-gray-300 transition-colors">
                       {item.value}
                     </p>
                   </div>
