@@ -181,20 +181,44 @@ export default function Resume({ role, onClose }) {
         </div>
       </div>
 
-      {/* Print styles — print only the sheet */}
+      {/* Print styles — print only the sheet, compacted to fit A4 pages */}
       <style>{`
         @media print {
+          /* A4 page with tight margins */
+          @page { size: A4; margin: 10mm; }
+
           body { background: #fff !important; }
           body * { visibility: hidden !important; }
           #resume-sheet, #resume-sheet * { visibility: visible !important; }
           .resume-overlay { position: static !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
           .resume-controls { display: none !important; }
-          #resume-sheet { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+
+          /* Fill the A4 text area and shrink typography so content packs tighter */
+          #resume-sheet {
+            box-shadow: none !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            padding: 0 !important;
+            font-size: 10.5px !important;
+            line-height: 1.3 !important;
+          }
+
+          /* Avoid splitting an entry/section heading across pages */
           .resume-item { break-inside: avoid; page-break-inside: avoid; }
+          #resume-sheet h1, #resume-sheet h2 { break-after: avoid; page-break-after: avoid; }
+
+          /* Tighten vertical rhythm: sections, headers, lists */
+          #resume-sheet header { padding-bottom: 0.5rem !important; margin-bottom: 0.6rem !important; }
+          #resume-sheet section { margin-bottom: 0.55rem !important; }
+          #resume-sheet section h2 { margin-bottom: 0.3rem !important; padding-bottom: 0.15rem !important; }
+          #resume-sheet .space-y-3 > * + * { margin-top: 0.4rem !important; }
+          #resume-sheet ul { margin-top: 0.1rem !important; }
+          #resume-sheet ul > li + li { margin-top: 0.05rem !important; }
+
           /* Single column in print for maximum ATS parseability */
           .resume-two-col { display: block !important; }
-          .resume-two-col > section { margin-bottom: 1rem; }
-          @page { margin: 12mm; }
+          .resume-two-col > section { margin-bottom: 0.55rem !important; }
         }
       `}</style>
     </div>

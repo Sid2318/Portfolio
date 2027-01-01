@@ -10,7 +10,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/siddhi-m-2763a3306/",
     github: "https://github.com/Sid2318",
     leetcode: "https://leetcode.com/u/kidm_04/",
-    codeforces: "https://codeforces.com/profile/Sid1823",
+    codeforces: "https://codeforces.com/profile/syd_nn",
   },
 
   education: {

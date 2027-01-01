@@ -40,7 +40,7 @@ const accounts = [
   },
   {
     label: "Codeforces",
-    value: "Sid1823",
+    value: "syd_nn",
     href: profile.links.codeforces,
     icon: <SiCodeforces className="w-6 h-6" />,
     color: "text-sky-400",

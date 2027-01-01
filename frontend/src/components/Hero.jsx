@@ -97,7 +97,7 @@ export default function Hero() {
                       <SiLeetcode size={40} />
                     </a>
                     <a
-                      href="https://codeforces.com/profile/Sid1823"
+                      href="https://codeforces.com/profile/syd_nn"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sky-400 hover:text-sky-300 transition-colors duration-300 hover:scale-110 transform"
